@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Clip Production System — Adam Drapkin</title>
+<title>The Clip Production System · Adam Drapkin</title>
 <meta name="description" content="A three-layer clip production pipeline: n8n finds and validates clips, Remotion on AWS Lambda renders them, Airtable and a planned Supabase layer track them. Including the postmortem of the run where dedup failed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,27 +16,28 @@
 <nav class="site-nav" aria-label="Site">
   <a class="home-link" href="index.html">ADAM DRAPKIN</a>
   <a href="clip-production-system.html" aria-current="page">Clip Production</a>
-  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="visualizer.html">Visualizer</a>
   <a href="trip-planning.html">Trip Planning</a>
   <a href="agent-skills.html">Agent Skills</a>
+  <a href="lovable-projects.html">Lovable Projects</a>
 </nav>
 
 <main id="main">
   <p class="spec">SYSTEM 01 · N8N · REMOTION ON AWS LAMBDA · GEMINI · AIRTABLE · SUPABASE (PLANNED)<br>
-  STATUS: <span class="status-verified">BUILT AND VALIDATED TECHNICALLY</span> — <span class="status-pending">NO CLIENT USE</span></p>
+  STATUS: <span class="status-verified">BUILT AND VALIDATED TECHNICALLY</span> · <span class="status-pending">NO CLIENT USE</span></p>
 
   <h1>The Clip Production System</h1>
 
-  <p class="lede">One system, three layers. An n8n pipeline finds and validates clips in long-form video. A render service turns them into finished short-form videos on AWS Lambda. Airtable — and a deliberately deferred Supabase layer — tracks what happened to each one. No client has run this: every video it has produced was for me. It's infrastructure I built and validated technically, and this page documents it that way.</p>
+  <p class="lede">One system, three layers. An n8n pipeline finds and validates clips in long-form video. A render service turns them into finished short-form videos on AWS Lambda. Airtable, and a deliberately deferred Supabase layer, tracks what happened to each one. No client has run this: every video it has produced was for me. It's infrastructure I built and validated technically, and this page documents it that way.</p>
 
   <div class="ledger" aria-label="Project ledger">
     <div class="col works">
       <h2>Works</h2>
       <ul>
         <li>The full render path: n8n → Remotion on Lambda → HMAC-verified webhook → Airtable</li>
-        <li>Chunked vision analysis with durable per-chunk checkpoints — dozens of concurrent executions, none sharing state</li>
+        <li>Chunked vision analysis with durable per-chunk checkpoints: dozens of concurrent executions, none sharing state</li>
         <li>A 12-rule clip validator that recomputes formulas instead of trusting declared values</li>
         <li>An Airtable combination check that stops the same clip from being produced twice</li>
       </ul>
@@ -44,16 +45,16 @@
     <div class="col broken">
       <h2>Broken</h2>
       <ul>
-        <li>A labeled "duplicate prevention" step shipped duplicate clips to a paid contractor — postmortem below</li>
-        <li>The caption node sends its prompt as a literal string — a fix that introduced a new bug on the same line</li>
-        <li>The Gemini file-readiness poll has no exit for a FAILED state — it would loop forever</li>
-        <li>Two Slack human-review chains have zero inbound connections — present, syntactically fine, unreachable</li>
+        <li>A labeled "duplicate prevention" step shipped duplicate clips to a paid contractor (postmortem below)</li>
+        <li>The caption node sends its prompt as a literal string, a fix that introduced a new bug on the same line</li>
+        <li>The Gemini file-readiness poll has no exit for a FAILED state: it would loop forever</li>
+        <li>Two Slack human-review chains have zero inbound connections: present, syntactically fine, unreachable</li>
       </ul>
     </div>
     <div class="col deferred">
       <h2>Deferred</h2>
       <ul>
-        <li>The Airtable → Supabase migration — on purpose, with four named trigger conditions</li>
+        <li>The Airtable → Supabase migration, deliberately, with four named trigger conditions</li>
         <li>Retry caps and backoff on the degenerate-output detector</li>
         <li>Caller-level recovery for chunks that die outside both retry loops</li>
       </ul>
@@ -63,100 +64,100 @@
   <section class="numbered">
     <span class="num">01</span>
     <h2>Finding clips: the selection logic lives in prompts, not code</h2>
-    <p>An Airtable status change or form submission kicks off the main orchestration workflow — 91 nodes that resolve the source video, transcribe it through AssemblyAI, and decide whether it needs the full chunked-vision path. The actual clip-selection intelligence is a single Code node that builds a system prompt from scratch every run — no agent framework, just a raw string. It branches into three modes by campaign type (podcast/transcript-only, gaming with clip-stitching, and a default vision+transcript mode), and it states its organizing thesis with a number, verbatim:</p>
+    <p>An Airtable status change or form submission kicks off the main orchestration workflow: 91 nodes that resolve the source video, transcribe it through AssemblyAI, and decide whether it needs the full chunked-vision path. The actual clip-selection intelligence is a single Code node that builds a system prompt from scratch every run, no agent framework, just a raw string. It branches into three modes by campaign type (podcast/transcript-only, gaming with clip-stitching, and a default vision+transcript mode), and it states its organizing thesis with a number, verbatim:</p>
     <p><em>"Clips where 70%+ of viewers made it past second 6 averaged 120,000 views. Clips where under 40% made it past second 6 averaged 1,800 views. Same creators. Same campaigns. Same platforms. Only the opening differed."</em></p>
-    <p>That six-second gate is restated independently in the clip-selection prompt, the caption prompt, and the vision-scoring prompt — it's the organizing principle of the whole system, not a slogan. The prompt enforces a four-way frame taxonomy that bans logos and title cards from ever becoming clip material, requires every candidate to pass a three-part mental-simulation check, and — the most interesting single rule — forbids fully-resolved clips: a clip whose ending closes the loop gets a mandatory three-step correction (extend the end, trim the start, or replace it outright), because closed loops don't drive replays or comments.</p>
-    <p>The per-frame vision-scoring prompt has the cleverest piece of prompt engineering in the system: a <strong>two-pass, self-correcting threshold</strong>. The model runs its strict scoring rubric, then checks its own deletion rate. If it would cut more than 40% of frames, it's instructed to reprieve borderline frames back up to the surplus — and if that still isn't enough, fall back to a pure percentile rule that guarantees minimum retention no matter how strict the rubric turned out. A model told to notice when its own rubric is too aggressive, and downgrade to a safety net.</p>
+    <p>That six-second gate is restated independently in the clip-selection prompt, the caption prompt, and the vision-scoring prompt: it's the organizing principle of the whole system, not a slogan. The prompt enforces a four-way frame taxonomy that bans logos and title cards from ever becoming clip material, requires every candidate to pass a three-part mental-simulation check, and, in the most interesting single rule, forbids fully-resolved clips: a clip whose ending closes the loop gets a mandatory three-step correction (extend the end, trim the start, or replace it outright), because closed loops don't drive replays or comments.</p>
+    <p>The per-frame vision-scoring prompt has the cleverest piece of prompt engineering in the system: a <strong>two-pass, self-correcting threshold</strong>. The model runs its strict scoring rubric, then checks its own deletion rate. If it would cut more than 40% of frames, it's instructed to reprieve borderline frames back up to the surplus, and if that still isn't enough, fall back to a pure percentile rule that guarantees minimum retention no matter how strict the rubric turned out. A model told to notice when its own rubric is too aggressive, and downgrade to a safety net.</p>
   </section>
 
   <section class="numbered">
     <span class="num">02</span>
     <h2>The chunk problem: parallel work in a tool with no reliable "done"</h2>
-    <p>Long videos get split into chunks, and each chunk fires one independent execution of a 27-node sub-workflow. There's no fan-out logic inside it — the parallelism is entirely how many executions the caller fires. That single-item design is what makes it safe to run dozens concurrently: none of them share in-memory state. The hard problem is that n8n has no native, trustworthy way to know whether a long-running parallel job actually finished. The design answers that in stages:</p>
+    <p>Long videos get split into chunks, and each chunk fires one independent execution of a 27-node sub-workflow. There's no fan-out logic inside it: the parallelism is entirely how many executions the caller fires. That single-item design is what makes it safe to run dozens concurrently: none of them share in-memory state. The hard problem is that n8n has no native, trustworthy way to know whether a long-running parallel job actually finished. The design answers that in stages:</p>
     <ul>
-      <li><strong>Announce before working.</strong> The first thing each execution does is write a Supabase row with <code>status: "processing"</code> — before any expensive work — so a crashed chunk is visible as "stuck in processing" instead of invisible.</li>
+      <li><strong>Announce before working.</strong> The first thing each execution does is write a Supabase row with <code>status: "processing"</code>, before any expensive work, so a crashed chunk is visible as "stuck in processing" instead of invisible.</li>
       <li><strong>Offload the heavy lifting.</strong> Video trimming happens in an AWS Lambda that returns a presigned S3 URL. Only the already-small trimmed chunk ever touches n8n's binary handling.</li>
-      <li><strong>Never let the model do arithmetic.</strong> After Gemini's per-frame analysis, a pure-JavaScript node recomputes every aggregate — score buckets, top frames, keep/delete percentages — so no second model call ever "summarizes the numbers" and hallucinates a statistic. The same input always produces the same number, because it's math, not generation.</li>
+      <li><strong>Never let the model do arithmetic.</strong> After Gemini's per-frame analysis, a pure-JavaScript node recomputes every aggregate (score buckets, top frames, keep/delete percentages) so no second model call ever "summarizes the numbers" and hallucinates a statistic. The same input always produces the same number, because it's math, not generation.</li>
       <li><strong>Pay video rates once.</strong> The chunk summary splices those precomputed values into a prompt as ground truth and asks a cheaper text-only model for the one thing it can't compute: a couple of sentences per narrative thread. Video-tier pricing for the video task, text-tier for the text task.</li>
-      <li><strong>Read your own write.</strong> Each finished chunk writes one row to a shared Google Sheet — but Sheets doesn't guarantee your next read reflects your write. So the workflow waits a second, re-reads its own row by chunk ID, and loops the (idempotent) append until the row is provably readable. Only then does it flip Supabase to <code>"completed"</code>. That turns "did chunk 94 of 200 actually finish" into a question any process — or any human — can answer at any time by reading the sheet.</li>
+      <li><strong>Read your own write.</strong> Each finished chunk writes one row to a shared Google Sheet, but Sheets doesn't guarantee your next read reflects your write. So the workflow waits a second, re-reads its own row by chunk ID, and loops the (idempotent) append until the row is provably readable. Only then does it flip Supabase to <code>"completed"</code>. That turns "did chunk 94 of 200 actually finish" into a question any process (or any human) can answer at any time by reading the sheet.</li>
     </ul>
-    <p>My favorite defensive detail: Gemini has a documented failure mode where a response degenerates into repeating unrelated CJK tokens. Rather than detect "garbage output" generically, an <code>If</code> node checks whether the response contains the literal character <code>辦</code> — a Chinese character with no legitimate reason to appear in JSON about video frames — and retries the call if it does. The identical check guards both Gemini calls in the file, which means both have been caught doing this in practice. The parser above it is layered the same way: strip markdown fences, brace-count to find real JSON boundaries, strip trailing commas, then a second-tier parser that hunts for the one array it needs and repairs malformed objects. Every layer is a scar from a real failure.</p>
-    <p><span class="mark mark-fault">Known gaps</span> — stated plainly: the file-readiness poll only checks for <code>ACTIVE</code>, never <code>FAILED</code>, so a failed upload loops forever. The <code>辦</code> retry has no backoff and no cap. And a chunk that dies from a cause neither loop catches just stays stuck at <code>"processing"</code> — detectable by watching for stalled rows, not automatically recovered.</p>
+    <p>My favorite defensive detail: Gemini has a documented failure mode where a response degenerates into repeating unrelated CJK tokens. Rather than detect "garbage output" generically, an <code>If</code> node checks whether the response contains the literal character <code>辦</code> (a Chinese character with no legitimate reason to appear in JSON about video frames) and retries the call if it does. The identical check guards both Gemini calls in the file, which means both have been caught doing this in practice. The parser above it is layered the same way: strip markdown fences, brace-count to find real JSON boundaries, strip trailing commas, then a second-tier parser that hunts for the one array it needs and repairs malformed objects. Every layer is a scar from a real failure.</p>
+    <p><span class="mark mark-fault">Known gaps</span>, stated plainly: the file-readiness poll only checks for <code>ACTIVE</code>, never <code>FAILED</code>, so a failed upload loops forever. The <code>辦</code> retry has no backoff and no cap. And a chunk that dies from a cause neither loop catches just stays stuck at <code>"processing"</code>, detectable by watching for stalled rows, not automatically recovered.</p>
   </section>
 
   <section class="numbered">
     <span class="num">03</span>
     <h2>Validation: a rules engine, not a generator</h2>
-    <p>Before a candidate becomes a real clip, a separate sub-workflow checks it against twelve numbered rules — RULE 0 through RULE 11. They're the actual specification of what "a valid clip" means here: no clips built from informational frames, timestamp alignment, duration constraints, a hard override forcing every intro to exactly 6 seconds ("no exceptions"), an enumerated six-type hook taxonomy with required justifications, required narrative beats at hook, tension, and payoff, and a mid-action-cut detector on the final seconds. RULE 10 is the character of the whole thing: it defines duration zones as a formula and instructs the validator to independently recompute it — "Do not trust the declared value — verify it against the formula." Partial compliance isn't compliance: <code>overall_valid</code> can only be true if every rule passes.</p>
-    <p>A structurally identical second validator exists just for the 6-second intro segments, because intros have genuinely different failure modes — it validates diversity and timing (all three intro candidates can't cluster in the same third of the video, with minimum spacing that scales with video length) rather than narrative completeness. A helper precomputes the frames around each candidate timestamp in plain JavaScript before the prompt is built, so the model never searches the full frame array itself.</p>
+    <p>Before a candidate becomes a real clip, a separate sub-workflow checks it against twelve numbered rules: RULE 0 through RULE 11. They're the actual specification of what "a valid clip" means here: no clips built from informational frames, timestamp alignment, duration constraints, a hard override forcing every intro to exactly 6 seconds ("no exceptions"), an enumerated six-type hook taxonomy with required justifications, required narrative beats at hook, tension, and payoff, and a mid-action-cut detector on the final seconds. RULE 10 is the character of the whole thing: it defines duration zones as a formula and instructs the validator to independently recompute it: "Do not trust the declared value; verify it against the formula." Partial compliance isn't compliance: <code>overall_valid</code> can only be true if every rule passes.</p>
+    <p>A structurally identical second validator exists just for the 6-second intro segments, because intros have genuinely different failure modes: it validates diversity and timing (all three intro candidates can't cluster in the same third of the video, with minimum spacing that scales with video length) rather than narrative completeness. A helper precomputes the frames around each candidate timestamp in plain JavaScript before the prompt is built, so the model never searches the full frame array itself.</p>
   </section>
 
   <section class="numbered">
     <span class="num">04</span>
     <h2>Rendering: the webhook is the join</h2>
-    <p>Once a clip clears validation, the clip sub-workflow generates every caption × hook-overlay combination — five overlay patterns against three caption angles — and checks Airtable that the exact combination hasn't already been produced. New combinations go to a render service I built (<span class="path">synteo-video</span>), whose Express API calls Remotion's <code>renderMediaOnLambda()</code> against a deployed Lambda function and returns a render ID. Renders take 15 seconds to several minutes, so there's a progress-polling endpoint — but the real path is a webhook handler that validates Remotion's HMAC-signed completion callback, updates a pending-renders map with a 30-minute TTL, fires a Slack notification, writes the result to Airtable, and resumes whichever n8n execution was waiting. That webhook is the actual join between "n8n decided what to render" and "the render finished" — without it, the systems either block for minutes or don't talk at all.</p>
+    <p>Once a clip clears validation, the clip sub-workflow generates every caption × hook-overlay combination (five overlay patterns against three caption angles) and checks Airtable that the exact combination hasn't already been produced. New combinations go to a render service I built (<span class="path">synteo-video</span>), whose Express API calls Remotion's <code>renderMediaOnLambda()</code> against a deployed Lambda function and returns a render ID. Renders take 15 seconds to several minutes, so there's a progress-polling endpoint, but the real path is a webhook handler that validates Remotion's HMAC-signed completion callback, updates a pending-renders map with a 30-minute TTL, fires a Slack notification, writes the result to Airtable, and resumes whichever n8n execution was waiting. That webhook is the actual join between "n8n decided what to render" and "the render finished": without it, the systems either block for minutes or don't talk at all.</p>
   </section>
 
   <section class="numbered">
     <span class="num">05</span>
     <h2>The data layer: a migration argued for, then deliberately not done</h2>
-    <p>Airtable holds the clip lifecycle today. I wrote an internal architecture document making the case for why that won't hold — and the reasoning is the engineering:</p>
+    <p>Airtable holds the clip lifecycle today. I wrote an internal architecture document making the case for why that won't hold, and the reasoning is the engineering:</p>
     <ul>
-      <li><strong>The performance table breaks first.</strong> At full planned scale — 20 accounts × 3 posts/day × 3 platforms, one row per clip per platform per day — that's 180 rows a day, 5,400 a month, and past roughly 50,000 records Airtable visibly degrades.</li>
+      <li><strong>The performance table breaks first.</strong> At full planned scale (20 accounts × 3 posts/day × 3 platforms, one row per clip per platform per day) that's 180 rows a day, 5,400 a month, and past roughly 50,000 records Airtable visibly degrades.</li>
       <li><strong>The 5-requests-per-second rate limit is a real ceiling.</strong> When posting, performance tracking, and uniqueness checks fire together, they queue against each other and the daily schedule cascades late.</li>
       <li><strong>The uniqueness engine is what actually can't survive.</strong> Every new clip's combination has to be checked against full campaign history. Airtable can't index a column; Postgres can, and a unique index on <code>(campaign_id, combination_key)</code> keeps that check in milliseconds at a million rows.</li>
     </ul>
-    <p>And then the document says, outright: <strong>do not migrate now.</strong> It names four concrete trigger conditions — the performance table crossing 10,000 records, rate-limit errors appearing in logs, the uniqueness check exceeding 2 seconds, or the system ever running several campaigns at once — and scopes the migration itself at 2–3 hours of n8n node swaps, not a rebuild. The split, when it happens, is by audience: Airtable keeps everything a human looks at; Postgres takes the machine-facing operations. Solving the problem before the pain hits, but not before the evidence does.</p>
+    <p>And then the document says, outright: <strong>do not migrate now.</strong> It names four concrete trigger conditions: the performance table crossing 10,000 records, rate-limit errors appearing in logs, the uniqueness check exceeding 2 seconds, or the system ever running several campaigns at once, and scopes the migration itself at 2–3 hours of n8n node swaps, not a rebuild. The split, when it happens, is by audience: Airtable keeps everything a human looks at; Postgres takes the machine-facing operations. Solving the problem before the pain hits, but not before the evidence does.</p>
   </section>
 
   <section>
     <h2>Postmortem: the dedup step that didn't dedup</h2>
-    <p>The best test of this system wasn't a demo — it was a full production run against a long-form third-party interview, traced clip by clip afterward through every intermediate file. The setup: a campaign brief specifying 15–60 second clips, nine specialized agents independently mining the transcript, their output feeding per-account hook/caption documents, a master list whose own filename claims "Complete De-duplicated Set," a posting schedule, and a contractor-facing render sheet with unique render IDs. A real person was paid to work from that sheet. Here's what the trace found:</p>
+    <p>The best test of this system wasn't a demo: it was a full production run against a long-form third-party interview, traced clip by clip afterward through every intermediate file. The setup: a campaign brief specifying 15–60 second clips, nine specialized agents independently mining the transcript, their output feeding per-account hook/caption documents, a master list whose own filename claims "Complete De-duplicated Set," a posting schedule, and a contractor-facing render sheet with unique render IDs. A real person was paid to work from that sheet. Here's what the trace found:</p>
 
     <div class="finding">
       <p><strong>Spec violations marked PASS.</strong> The brief requires 15–60 second clips. One agent selected clips as short as 2–3 seconds; two of the three account documents shipped clips as long as 74–76 seconds. Nothing in the pipeline flagged any of them.</p>
     </div>
     <div class="finding">
-      <p><strong>A garbled segment scored 7/10.</strong> One candidate's source text visibly degrades into a repeated-token artifact — "of of of of of…", dozens of times — and the agent scored it 7/10 with a normal-looking justification. Nothing downstream noticed the text was unusable.</p>
+      <p><strong>A garbled segment scored 7/10.</strong> One candidate's source text visibly degrades into a repeated-token artifact ("of of of of of…", dozens of times) and the agent scored it 7/10 with a normal-looking justification. Nothing downstream noticed the text was unusable.</p>
     </div>
     <div class="finding">
-      <p><strong>The headline failure.</strong> Two account documents each label a clip "(duplicate prevention)" — but three separate timestamp pairs turn out to be identical clips assigned to two different accounts under different framing. The duplicates survive, verbatim, into the "Complete De-duplicated Set," the posting schedule, and the contractor's render sheet — including one pair scheduled to post from two sibling accounts in the exact same time slot. The only trace of the dedup step working is a comment claiming it did.</p>
+      <p><strong>The headline failure.</strong> Two account documents each label a clip "(duplicate prevention)", but three separate timestamp pairs turn out to be identical clips assigned to two different accounts under different framing. The duplicates survive, verbatim, into the "Complete De-duplicated Set," the posting schedule, and the contractor's render sheet, including one pair scheduled to post from two sibling accounts in the exact same time slot. The only trace of the dedup step working is a comment claiming it did.</p>
     </div>
     <div class="finding good">
-      <p><strong>One filter did work.</strong> The weakest of the nine agents — approximate timestamps, paraphrased quotes — had none of its picks survive into the final 45-clip master list. The content-quality filter and the duplicate filter are not the same mechanism, and on this run only one of them functioned.</p>
+      <p><strong>One filter did work.</strong> The weakest of the nine agents (approximate timestamps, paraphrased quotes) had none of its picks survive into the final 45-clip master list. The content-quality filter and the duplicate filter are not the same mechanism, and on this run only one of them functioned.</p>
     </div>
 
-    <p>None of this was visible from the polished final schedule. It only showed up by tracing one clip's timestamps through every intermediate file — which is the discipline this whole page is written in.</p>
+    <p>None of this was visible from the polished final schedule. It only showed up by tracing one clip's timestamps through every intermediate file, which is the discipline this whole page is written in.</p>
 
     <blockquote class="thesis">Getting a machine to write pages is easy. Deciding what to believe is the problem.</blockquote>
 
-    <p>The architecture — nine agents in parallel, a shared rubric, a curation pass, a render sheet — is a legitimate attempt to scale clip selection past what one person can hand-pick. This run shipped spec violations, an unusable clip, and duplicate content past an explicit safeguard, all the way to a contractor's work order. A step labeled "duplicate prevention" is a claim, not a guarantee, and the label is exactly what made the failure hard to see.</p>
+    <p>The architecture (nine agents in parallel, a shared rubric, a curation pass, a render sheet) is a legitimate attempt to scale clip selection past what one person can hand-pick. This run shipped spec violations, an unusable clip, and duplicate content past an explicit safeguard, all the way to a contractor's work order. A step labeled "duplicate prevention" is a claim, not a guarantee, and the label is exactly what made the failure hard to see.</p>
   </section>
 
   <section>
     <h2>Auditing my own build</h2>
-    <p>An earlier audit documented 28 numbered findings against a 29-node version of this system. The current orchestration workflow is 91 nodes. Cross-referencing every finding against the live build — running each of the 30 current Code nodes through a syntax check individually — showed how the system actually evolved:</p>
+    <p>An earlier audit documented 28 numbered findings against a 29-node version of this system. The current orchestration workflow is 91 nodes. Cross-referencing every finding against the live build (running each of the 30 current Code nodes through a syntax check individually) showed how the system actually evolved:</p>
     <ul>
-      <li><strong>The broken transcription node wasn't patched — it was rebuilt away.</strong> The invalid node type is still in the file, disabled, next to its disabled upstream gate, while transcription now runs entirely through AssemblyAI on a new path. Dead paths here get switched off, not deleted — a real tell about how this codebase evolves.</li>
-      <li><strong>One fix introduced a new bug on the same line.</strong> The caption-generation node's original audit finding was genuinely fixed — but the rewritten request body is the literal string <code>[{"role": "user", "content": $json.prompt_2}]</code>, with no expression interpolation, so n8n sends that text unresolved instead of substituting the built prompt. Fixing one thing on a line is not the same as re-verifying the line.</li>
-      <li><strong>Tracing every connection found something the audit missed:</strong> two Slack-based human-review chains — six nodes — with zero inbound connections. Syntactically fine, currently unreachable. A mid-migration leftover that's easy to mistake for an active review step just by reading node names.</li>
+      <li><strong>The broken transcription node wasn't patched: it was rebuilt away.</strong> The invalid node type is still in the file, disabled, next to its disabled upstream gate, while transcription now runs entirely through AssemblyAI on a new path. Dead paths here get switched off, not deleted, a real tell about how this codebase evolves.</li>
+      <li><strong>One fix introduced a new bug on the same line.</strong> The caption-generation node's original audit finding was genuinely fixed, but the rewritten request body is the literal string <code>[{"role": "user", "content": $json.prompt_2}]</code>, with no expression interpolation, so n8n sends that text unresolved instead of substituting the built prompt. Fixing one thing on a line is not the same as re-verifying the line.</li>
+      <li><strong>Tracing every connection found something the audit missed:</strong> two Slack-based human-review chains (six nodes) with zero inbound connections. Syntactically fine, currently unreachable. A mid-migration leftover that's easy to mistake for an active review step just by reading node names.</li>
     </ul>
   </section>
 
   <section>
     <h2>Adjacent tooling</h2>
-    <p>Two smaller pieces sit next to this system. A ~1,250-line bash script automates the slow "warming" period a new social account needs before it can post — phased engagement schedules, a persistent detection-risk score, and deliberately human randomness like Gaussian-distributed click offsets — though it hasn't run end-to-end against a real account yet. And a five-persona debate tool handled branding decisions, notable mostly for flagging its own blind spots each time it ran. There's also a Claude Skill named <a href="agent-skills.html">Content Rewards</a> — same name as this system's campaign context, different thing entirely: the skill is a reasoning framework for generating hooks and captions; the system on this page is the infrastructure that executes and moves data.</p>
+    <p>Two smaller pieces sit next to this system. A ~1,250-line bash script automates the slow "warming" period a new social account needs before it can post (phased engagement schedules, a persistent detection-risk score, and deliberately human randomness like Gaussian-distributed click offsets), though it hasn't run end-to-end against a real account yet. And a five-persona debate tool handled branding decisions, notable mostly for flagging its own blind spots each time it ran. There's also a Claude Skill named <a href="agent-skills.html">Content Rewards</a>, sharing a name with this system's campaign context but a different thing entirely: the skill is a reasoning framework for generating hooks and captions; the system on this page is the infrastructure that executes and moves data.</p>
   </section>
 
   <nav class="pager" aria-label="Project pages">
     <a href="index.html">← Home</a>
-    <a href="podcast-generator.html">Podcast Generator →</a>
+    <a href="llm-wiki.html">LLM Wiki →</a>
   </nav>
 </main>
 
 <footer class="site-footer">
   <span>Adam Drapkin</span>
-  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="mailto:adamdrapkin@temple.edu">adamdrapkin@temple.edu</a>
   <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
 </footer>
 </body>

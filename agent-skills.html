@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Skills — Adam Drapkin</title>
-<meta name="description" content="Ten Claude Skills built by Adam Drapkin — four documented in depth: Game Theory Strategist, Meta-Reasoning Engine, Vibe Persona, and Lead Software Architect.">
+<title>Agent Skills · Adam Drapkin</title>
+<meta name="description" content="Ten Claude Skills built by Adam Drapkin, four documented in depth: Game Theory Strategist, Meta-Reasoning Engine, Vibe Persona, and Lead Software Architect.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,39 +16,40 @@
 <nav class="site-nav" aria-label="Site">
   <a class="home-link" href="index.html">ADAM DRAPKIN</a>
   <a href="clip-production-system.html">Clip Production</a>
-  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="visualizer.html">Visualizer</a>
   <a href="trip-planning.html">Trip Planning</a>
   <a href="agent-skills.html" aria-current="page">Agent Skills</a>
+  <a href="lovable-projects.html">Lovable Projects</a>
 </nav>
 
 <main id="main">
-  <p class="spec">TOOLKIT · 10 CLAUDE SKILLS · 4 DOCUMENTED IN DEPTH · <a href="https://github.com/AdamDrapkin/claude-agent-skills">TWO PUBLIC ON GITHUB</a></p>
+  <p class="spec">TOOLKIT · 10 CLAUDE SKILLS · 4 DOCUMENTED IN DEPTH · <a href="https://github.com/AdamDrapkin/claude-agent-skills">ALL 10 ON GITHUB</a></p>
 
   <h1>Agent Skills</h1>
 
-  <p class="lede">A Claude Skill is a reusable instruction set that changes how an AI approaches a class of problem — not a prompt, a discipline. I've built ten. The four below are the ones that differentiate how I work; the rest get a line each, because giving all ten equal weight would dilute the four that earn it.</p>
+  <p class="lede">A Claude Skill is a reusable instruction set that changes how an AI approaches a class of problem, not a prompt, a discipline. I've built ten, and all ten are public in one repository. The four below are the ones that differentiate how I work; the rest get a line each, because giving all ten equal weight would dilute the four that earn it.</p>
 
   <section>
     <h2>Game Theory Strategist</h2>
-    <p>The largest skill by a wide margin: a from-scratch distillation of a full semester of game theory — structured around Ben Polak's Yale ECON 159 course — rebuilt as 24 individually-referenced lecture files plus an instructions layer. Every lecture file follows the same shape on purpose: the core theorem, a worked numerical example with a real payoff matrix, the formal definition, and a pattern library of business applications — so the same concept (a Grim Trigger strategy in a repeated game, say) exists as both a rigorous definition and a directly applicable negotiation or pricing pattern. Coverage runs the full arc: dominance and iterated elimination, pure and mixed Nash equilibrium with the actual verification math, evolutionary stability, backward induction and subgame perfection, repeated games and the exact inequality that sustains cooperation, signaling, and auction theory including the winner's curse.</p>
-    <p>A six-phase analytical framework — deconstruct, map incentives, define the strategy space, solve for equilibrium, recommend, plan for dynamic response — routes a real question to the specific lecture whose math applies, rather than loading the whole course every time. The one deliberately current piece is a reference file on 2026 DeepMind research into LLM-driven discovery of game-theoretic algorithms, cross-referenced back into the classical lectures — the tell that this is built as a working analytical engine meant to solve a stated decision, not a static reference. <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
+    <p>The largest skill by a wide margin: a from-scratch distillation of a full semester of game theory, structured around Ben Polak's Yale ECON 159 course, rebuilt as 24 individually-referenced lecture files plus an instructions layer. Every lecture file follows the same shape on purpose: the core theorem, a worked numerical example with a real payoff matrix, the formal definition, and a pattern library of business applications, so the same concept (a Grim Trigger strategy in a repeated game, say) exists as both a rigorous definition and a directly applicable negotiation or pricing pattern. Coverage runs the full arc: dominance and iterated elimination, pure and mixed Nash equilibrium with the actual verification math, evolutionary stability, backward induction and subgame perfection, repeated games and the exact inequality that sustains cooperation, signaling, and auction theory including the winner's curse.</p>
+    <p>A six-phase analytical framework, deconstruct, map incentives, define the strategy space, solve for equilibrium, recommend, plan for dynamic response, routes a real question to the specific lecture whose math applies, rather than loading the whole course every time. The one deliberately current piece is a reference file on 2026 DeepMind research into LLM-driven discovery of game-theoretic algorithms, cross-referenced back into the classical lectures, the tell that this is built as a working analytical engine meant to solve a stated decision, not a static reference. <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
   </section>
 
   <section>
     <h2>Meta-Reasoning Engine</h2>
-    <p>A framework for choosing how to think before thinking: seven named problem archetypes (optimization, diagnosis, design, prediction, decision-under-uncertainty, synthesis, decomposition) matched against seven reasoning strategies (working backwards, analogical reasoning, first principles, constraint relaxation, pre-mortem, steelmanning, inversion), with pattern-recognition triggers for picking the right strategy for a given problem. Six fully worked reasoning transcripts — a database-choice question reframed into a hybrid solution, a latency regression traced to root cause, a pricing decision under multiple criteria — all follow the same structure: a mapped solution space, a chosen path, explicit checkpoints, and an abort criterion defined <em>before</em> committing. That last part is the actual design intent: forcing a stated exit condition up front means the reasoning can be caught and redirected mid-stream instead of arriving as a single, uneditable, committed answer. <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
+    <p>A framework for choosing how to think before thinking: seven named problem archetypes (optimization, diagnosis, design, prediction, decision-under-uncertainty, synthesis, decomposition) matched against seven reasoning strategies (working backwards, analogical reasoning, first principles, constraint relaxation, pre-mortem, steelmanning, inversion), with pattern-recognition triggers for picking the right strategy for a given problem. Six fully worked reasoning transcripts, a database-choice question reframed into a hybrid solution, a latency regression traced to root cause, a pricing decision under multiple criteria, all follow the same structure: a mapped solution space, a chosen path, explicit checkpoints, and an abort criterion defined <em>before</em> committing. That last part is the actual design intent: forcing a stated exit condition up front means the reasoning can be caught and redirected mid-stream instead of arriving as a single, uneditable, committed answer. <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
   </section>
 
   <section>
     <h2>Vibe Persona</h2>
-    <p>A governance layer for how an AI pair-programmer should behave on production code, built as five reference files: architecture law, execution discipline, a build-flow phase model, adversarial review, and a fixed output-format library. The architecture layer enforces a strict dependency direction — interface toward service toward data, never reversed — with a drift-detection taxonomy and a lightweight decision-record standard. The execution-discipline file names seven specific AI-coding failure modes with a countermeasure for each: assumption surfacing, confusion management, scope discipline, simplicity enforcement, dead-code hygiene, an explicit anti-sycophancy rule, and a defined push-back protocol for when the request itself has a problem — plus a mandatory post-edit change summary covering what changed, what didn't, and what risk remains. The sharpest piece is the adversarial-patterns file: seven named review postures — including a Chain-of-Doubt pass and a Silent Assumption Extractor — the assistant runs against its own finished work before calling anything done. The design choice throughout is procedural rather than stylistic: exact checkpoints and refusal conditions, not "write good code."</p>
+    <p>A governance layer for how an AI pair-programmer should behave on production code, built as five reference files: architecture law, execution discipline, a build-flow phase model, adversarial review, and a fixed output-format library. The architecture layer enforces a strict dependency direction (interface toward service toward data, never reversed) with a drift-detection taxonomy and a lightweight decision-record standard. The execution-discipline file names seven specific AI-coding failure modes with a countermeasure for each: assumption surfacing, confusion management, scope discipline, simplicity enforcement, dead-code hygiene, an explicit anti-sycophancy rule, and a defined push-back protocol for when the request itself has a problem, plus a mandatory post-edit change summary covering what changed, what didn't, and what risk remains. The sharpest piece is the adversarial-patterns file: seven named review postures, including a Chain-of-Doubt pass and a Silent Assumption Extractor, that the assistant runs against its own finished work before calling anything done. The design choice throughout is procedural rather than stylistic: exact checkpoints and refusal conditions, not "write good code." <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
   </section>
 
   <section>
     <h2>Lead Software Architect</h2>
-    <p>A stricter architecture-governance role than Vibe Persona. Five ready starter architecture documents — full-stack React/Node, Next.js, Python FastAPI, microservices, and a minimal template — each with an annotated directory tree, a layer-responsibility table, naming conventions, and a ten-item completeness checklist. The worked-examples file is six full scenarios rather than abstract advice, and the consistent thread is that <strong>half of them are refusals</strong>: a request that conflicts with the stated architecture, a scope-creep request declined outright, a duplicate-code detection that blocks a new file from being written. The skill is built to demonstrate holding a boundary as often as it demonstrates writing code — which is most of what architecture governance actually is.</p>
+    <p>A stricter architecture-governance role than Vibe Persona. Five ready starter architecture documents (full-stack React/Node, Next.js, Python FastAPI, microservices, and a minimal template) each with an annotated directory tree, a layer-responsibility table, naming conventions, and a ten-item completeness checklist. The worked-examples file is six full scenarios rather than abstract advice, and the consistent thread is that <strong>half of them are refusals</strong>: a request that conflicts with the stated architecture, a scope-creep request declined outright, a duplicate-code detection that blocks a new file from being written. The skill is built to demonstrate holding a boundary as often as it demonstrates writing code, which is most of what architecture governance actually is. <a href="https://github.com/AdamDrapkin/claude-agent-skills">Source on GitHub.</a></p>
   </section>
 
   <section>
@@ -60,36 +61,37 @@
       </div>
       <div class="skill-card">
         <h3>Outreach Mastery</h3>
-        <p>One four-pillar structure — personalization, problem, offer or proof, soft call-to-action — applied across every outreach channel, with fifty-plus worked messages built on deliberately generic scenarios rather than invented client claims.</p>
+        <p>One four-pillar structure, personalization, problem, offer or proof, soft call-to-action, applied across every outreach channel, with fifty-plus worked messages built on deliberately generic scenarios rather than invented client claims.</p>
       </div>
       <div class="skill-card">
         <h3>CoVe Creative System</h3>
-        <p>Chain-of-Verification applied to creative work: rapid draft, ~150 categorized verification questions, an independent verification pass, synthesis — with each worked example scored by how far verification moved it from the first draft.</p>
+        <p>Chain-of-Verification applied to creative work: rapid draft, ~150 categorized verification questions, an independent verification pass, synthesis, with each worked example scored by how far verification moved it from the first draft.</p>
       </div>
       <div class="skill-card">
         <h3>LinkedIn Content Mastery</h3>
-        <p>Full lifecycle for one platform: profile construction around three conversion points, eight post templates, a hook swipe file, and a content-calendar generator — every template paired with a worked instance and a stated "why it works."</p>
+        <p>Full lifecycle for one platform: profile construction around three conversion points, eight post templates, a hook swipe file, and a content-calendar generator, every template paired with a worked instance and a stated "why it works."</p>
       </div>
       <div class="skill-card">
         <h3>Image Generation</h3>
-        <p>Image prompting as a strict, recreatable JSON schema — camera, lighting, weighted color grading — plus the inverse: reverse-engineering an image back into the schema, with accuracy rules aimed at the exact details that make AI images read as AI.</p>
+        <p>Image prompting as a strict, recreatable JSON schema (camera, lighting, weighted color grading), plus the inverse: reverse-engineering an image back into the schema, with accuracy rules aimed at the exact details that make AI images read as AI.</p>
       </div>
       <div class="skill-card">
-        <h3>Lovable Website Builder v2</h3>
-        <p>Four reference files pairing technical patterns with the literal prompt wording that gets Lovable's model to implement them — state management, design tokens, and a production checklist with real row-level-security SQL.</p>
+        <h3>Lovable Website Builder</h3>
+        <p>Four reference files pairing technical patterns with the literal prompt wording that gets Lovable's model to implement them: state management, design tokens, and a production checklist with real row-level-security SQL.</p>
       </div>
     </div>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--graphite);">All ten skills, full source, at <a href="https://github.com/AdamDrapkin/claude-agent-skills">github.com/AdamDrapkin/claude-agent-skills</a>.</p>
   </section>
 
   <nav class="pager" aria-label="Project pages">
     <a href="trip-planning.html">← Trip Planning</a>
-    <a href="index.html">Home →</a>
+    <a href="lovable-projects.html">Lovable Projects →</a>
   </nav>
 </main>
 
 <footer class="site-footer">
   <span>Adam Drapkin</span>
-  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="mailto:adamdrapkin@temple.edu">adamdrapkin@temple.edu</a>
   <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
 </footer>
 </body>

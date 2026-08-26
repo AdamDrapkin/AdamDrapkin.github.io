@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovable Projects · Adam Drapkin</title>
+<meta name="description" content="Three projects built in Lovable: a product marketing site, an internal operations dashboard, and an interactive Three.js study of the Rolls-Royce Ghost's V12 engine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+  <a href="lovable-projects.html" aria-current="page">Lovable Projects</a>
+</nav>
+
+<main id="main">
+  <p class="spec">TOOLKIT · LOVABLE · REACT · TYPESCRIPT · THREE.JS · SUPABASE<br>
+  THREE PROJECTS · ONE BUILD TOOL, THREE DIFFERENT JOBS</p>
+
+  <h1>Lovable Projects</h1>
+
+  <p class="lede">Everything else on this site was built with code editors and orchestration tools. These three were built in Lovable, an AI app builder, and I'm including them separately because they show a different register of the same discipline: reading the actual generated code, understanding it well enough to explain it, and being honest about what's finished versus what's scaffolding. One is a real product site, one is an internal tool, one is a personal project built for fun.</p>
+
+  <div class="ledger" aria-label="Project ledger">
+    <div class="col works">
+      <h2>Works</h2>
+      <ul>
+        <li>Synteo's marketing site: a custom animated hero background, adapted and rebranded from an open-source component</li>
+        <li>Crew Connect's Supabase auth: row-level security that blocks every table read until a real session exists</li>
+        <li>The Ghost engine model: an 852-line procedural Three.js builder using real, verified engine geometry</li>
+        <li>A theme toggle and a Google Translate integration, both live on the Ghost Engine project</li>
+      </ul>
+    </div>
+    <div class="col deferred">
+      <h2>Deferred / honest scaffolding</h2>
+      <ul>
+        <li>A testimonials component exists on the Synteo site's codebase but isn't wired into the live page; it's a placeholder waiting on real client quotes, not a use elsewhere</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2>Synteo Website</h2>
+    <p class="spec" style="margin-bottom: 1rem;">LIVE: <a href="https://synteo.io">synteo.io</a> · REACT · TYPESCRIPT · TAILWIND · FRAMER MOTION</p>
+    <p>Synteo's marketing site pitches a podcast post-production automation product I'm bringing to market. It's pre-revenue: no paying clients yet, and the site itself is honest about that in its own code, more on that below. What I'm showcasing here is the build, not a claim about business traction.</p>
+    <p>The page is a straightforward component composition, a header, a hero, and eight further sections (what the product automates, the partnership pitch, the problem being solved, stats, the process, a demo, FAQ, a booking calendar), each its own file, assembled in one page component. The interesting engineering is in the hero background: a set of animated SVG paths adapted from an open-source component (<code>kokonutd/background-paths</code>) rather than built from scratch, and adapting it well was its own real design work. The path colors were changed from the original's dark slate to Synteo's blue accent at very low opacity, stroke widths kept thin, and the animation's timing retuned for a slower, calmer feel. Two mirrored instances sit behind all existing hero content, wrapped in a <code>pointer-events-none</code> container so the decorative layer never intercepts a click. Knowing which open-source piece to reach for, and specifically how to restrain and rebrand it, is a design decision as much as an engineering one.</p>
+    <p>The honest detail: a <code>Testimonials.tsx</code> component exists in the codebase, fully built, and isn't used anywhere on the live page. Its content is placeholder text, literally "[Placeholder testimonial text - waiting for client consent]" and "[Name]" / "[Company]" in the source. It's scaffolding for a future that hasn't arrived yet, left in place rather than either faked with invented quotes or deleted, which is the same instinct that shows up as unused, honestly-labeled code everywhere else on this site.</p>
+  </section>
+
+  <section>
+    <h2>Crew Connect</h2>
+    <p class="spec" style="margin-bottom: 1rem;">NO LIVE LINK (INTERNAL TOOL) · REACT · TYPESCRIPT · SUPABASE · RECHARTS</p>
+    <p>This is the internal operations dashboard behind the Content Rewards production pipeline: team management, campaign tracking, a clip queue, contractor payout tracking, a music library, and an onboarding and signup flow, all backed by a real Postgres database through Supabase rather than mock data. I'm not linking to a live instance and I'm not describing anything about the people it manages; what's worth showing here is the architecture, not the data inside it.</p>
+    <p>The clip queue is a Kanban board with drag-and-drop status columns; a separate data-table view handles bulk record editing with configurable columns; a clip calendar renders scheduled posts by date; and a metrics layer built on Recharts drives the dashboard's summary cards. Authentication runs through Supabase with row-level security enabled on every table, meaning the database itself, not just the app's UI, refuses to return a row to a session that isn't authenticated. That's a meaningfully different security posture than checking permissions in the frontend and hoping the API agrees.</p>
+    <p>That architecture choice got a real stress test. The backend's auth service went down entirely at one point, a genuine outage, not an app bug, and the dashboard responded exactly as a properly-gated system should: every table read failed closed instead of falling back to something permissive. Diagnosing it meant ruling out the app code first: checking the auth health endpoint directly, running a plain database connection test, and confirming the failure pattern matched an infrastructure outage rather than a logic error, before touching anything. The fix was restarting the backend, not patching around the symptom. That discipline, treating "the system is failing safe" as a sign the design is working rather than a bug to route around, is the actual payoff of building the auth layer that strictly in the first place.</p>
+  </section>
+
+  <section>
+    <h2>Rolls-Royce Ghost Engine Animation</h2>
+    <p class="spec" style="margin-bottom: 1rem;">LIVE: <a href="https://v12-genesis.lovable.app">v12-genesis.lovable.app</a> · REACT · TYPESCRIPT · THREE.JS · GSAP</p>
+    <p>A personal project, built for fun, not client work. It's an interactive study of the Rolls-Royce Ghost Series II's N74B68, a 6.75-litre twin-turbocharged V12, modeled and animated entirely in code rather than with an imported 3D asset. The engine geometry comes from an 852-line procedural builder written directly against Three.js (no React Three Fiber layer, no pre-made model), with real materials distinguishing cast Alusil, forged steel, and polished steel components, and real verified constants driving the geometry itself: a 60-degree V-angle, 98mm cylinder spacing, and the actual bore and journal radii of the real engine, not arbitrary numbers chosen to look right.</p>
+    <p>The engine is presented as twelve sequential assembly stages, from the bare crankcase casting to a running engine, each one pairing a plain-language description with an assembly note (what actually happens on a real line) and what the project calls a physics note, the engineering reason a specific choice was made. The crankshaft stage is a good example: it explains that a V12 uses seven main bearings when six would be structurally sufficient, and states why, extra rigidity that keeps torsional flex below the threshold of audible vibration, and separately notes that the 60-degree V-angle isn't a styling choice, it's what produces even 60-degree firing intervals across all twelve cylinders, which is the actual reason a V12 idles without a detectable pulse. Each stage also carries its own camera framing, so scrolling through the narrative moves the 3D viewpoint to match, rather than leaving the model static while text scrolls past it.</p>
+    <p>Two smaller details round it out. A theme toggle switches between light and dark with a circular wipe transition that expands outward from the toggle button itself rather than a flat crossfade, a small animation detail that's easy to skip and noticeably better when it's there. And the translation control reuses the exact technique from the Trip Planning bundler: inject Google's translate bootstrap, then drive its hidden <code>.goog-te-combo</code> element directly by setting its value and firing a change event, with a fallback that opens a translate.google.com URL if the widget hasn't initialized yet. Same non-obvious problem, same fix, built independently for a completely different project, which is a decent sign the technique is a real, reusable idea rather than one lucky hack.</p>
+  </section>
+
+  <nav class="pager" aria-label="Project pages">
+    <a href="agent-skills.html">← Agent Skills</a>
+    <a href="index.html">Home →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adamdrapkin@temple.edu">adamdrapkin@temple.edu</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+</footer>
+</body>
+</html>

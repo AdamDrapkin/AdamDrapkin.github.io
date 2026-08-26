@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hand &amp; Audio Visualizer — Adam Drapkin</title>
-<meta name="description" content="A Three.js visualizer driven by MediaPipe hand tracking that works — and a microphone pipeline that doesn't, traced to the one line that kills it.">
+<title>Hand &amp; Audio Visualizer · Adam Drapkin</title>
+<meta name="description" content="A Three.js visualizer driven by MediaPipe hand tracking that works, and a microphone pipeline that doesn't, traced to the one line that kills it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,75 +16,76 @@
 <nav class="site-nav" aria-label="Site">
   <a class="home-link" href="index.html">ADAM DRAPKIN</a>
   <a href="clip-production-system.html">Clip Production</a>
-  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
   <a href="visualizer.html" aria-current="page">Visualizer</a>
   <a href="trip-planning.html">Trip Planning</a>
   <a href="agent-skills.html">Agent Skills</a>
+  <a href="lovable-projects.html">Lovable Projects</a>
 </nav>
 
 <main id="main">
   <p class="spec">EXPERIMENT · REACT · TYPESCRIPT · THREE.JS · MEDIAPIPE · WEB AUDIO<br>
-  STATUS: <span class="status-verified">HAND TRACKING WORKS</span> — <span class="status-fault">MICROPHONE BROKEN, CAUSE IDENTIFIED</span></p>
+  STATUS: <span class="status-verified">HAND TRACKING WORKS</span> · <span class="status-fault">MICROPHONE BROKEN, CAUSE IDENTIFIED</span></p>
 
-  <h1>Experience — Hand &amp; Audio Visualizer</h1>
+  <h1>Experience, Hand &amp; Audio Visualizer</h1>
 
-  <p class="lede">A browser-based visualizer that tracks hand position through the webcam and was meant to react to microphone input, rendered with Three.js. Hand tracking works. Microphone reactivity does not — and rather than describe the audio pipeline as if it were functional, this page explains exactly why it isn't, because the diagnosis is the most useful thing I got out of the project.</p>
+  <p class="lede">A browser-based visualizer that tracks hand position through the webcam and was meant to react to microphone input, rendered with Three.js. Built in Google AI Studio on React and TypeScript, with MediaPipe's <code>HandLandmarker</code> doing the hand tracking (via <code>@react-three/fiber</code> and <code>@react-three/drei</code> for the Three.js integration) and the Web Audio API doing the audio analysis. Hand tracking works. Microphone reactivity does not, and rather than describe the audio pipeline as if it were functional, this page explains exactly why it isn't, because the diagnosis is the most useful thing I got out of the project.</p>
 
   <div class="ledger" aria-label="Project ledger">
     <div class="col works">
       <h2>Works</h2>
       <ul>
         <li>Hand tracking via MediaPipe, smoothed with a per-landmark adaptive filter</li>
-        <li>Pinch detection with hysteresis — no flicker at the threshold</li>
+        <li>Pinch detection with hysteresis, no flicker at the threshold</li>
       </ul>
     </div>
     <div class="col broken">
       <h2>Broken</h2>
       <ul>
-        <li>Microphone reactivity — one wrong property name creates a silent zero-length buffer</li>
+        <li>Microphone reactivity: one wrong property name creates a silent zero-length buffer</li>
       </ul>
     </div>
     <div class="col deferred">
       <h2>Designed, unproven</h2>
       <ul>
-        <li>The dynamic gain control and phone-audio compensation — sound on paper, unverifiable until the mic line is fixed</li>
+        <li>The dynamic gain control and phone-audio compensation: sound on paper, unverifiable until the mic line is fixed</li>
       </ul>
     </div>
   </div>
 
   <section>
     <h2>Adaptive smoothing</h2>
-    <p>Raw MediaPipe landmarks jitter frame to frame, and a fixed smoothing factor is always wrong in one direction: too much and fast motion feels laggy, too little and slow motion looks like a nervous twitch. The fix is a per-landmark adaptive LERP — the distance a point moved since the last frame decides how much to trust the new reading versus the smoothed history. Above a 0.05 movement threshold, the factor is 0.7 and the point snaps almost immediately; below 0.005 it's 0.1 and jitter gets absorbed; in between, 0.3. Fast motion tracks tightly, small noise disappears.</p>
+    <p>Raw MediaPipe landmarks jitter frame to frame, and a fixed smoothing factor is always wrong in one direction: too much and fast motion feels laggy, too little and slow motion looks like a nervous twitch. The fix is a per-landmark adaptive LERP: the distance a point moved since the last frame decides how much to trust the new reading versus the smoothed history. Above a 0.05 movement threshold, the factor is 0.7 and the point snaps almost immediately; below 0.005 it's 0.1 and jitter gets absorbed; in between, 0.3. Fast motion tracks tightly, small noise disappears.</p>
   </section>
 
   <section>
     <h2>Pinch hysteresis</h2>
-    <p>A pinch gesture — thumb tip to index tip — needs two different thresholds depending on direction, or it flickers on and off at the boundary. Entering a pinch requires the distance to drop below 0.05; exiting requires moving back out past 0.08. That 0.03 gap is a deliberate sticky zone: at a single fixed threshold, the small unavoidable jitter right at the boundary registers as pinch/unpinch/pinch/unpinch several times a second.</p>
+    <p>A pinch gesture, thumb tip to index tip, needs two different thresholds depending on direction, or it flickers on and off at the boundary. Entering a pinch requires the distance to drop below 0.05; exiting requires moving back out past 0.08. That 0.03 gap is a deliberate sticky zone: at a single fixed threshold, the small unavoidable jitter right at the boundary registers as pinch/unpinch/pinch/unpinch several times a second.</p>
   </section>
 
   <section>
-    <h2>Dynamic gain control — good design, currently unreachable</h2>
-    <p>Rather than assume a fixed input level, the audio analyzer tracks a running noise floor (drifting down slowly when quiet, up otherwise) and a running max volume, and normalizes every frequency-band reading against the gap between them. It also compensates for phone hardware: if the mid band is unexpectedly hot relative to bass — typical of a phone speaker/mic's frequency response — it blends mid energy back into the bass reading so the bass visualization doesn't go dead. That's the kind of auto-calibration that separates a demo that works in one quiet room from one that adapts to whatever mic it's actually running on. None of it currently executes, because of what follows.</p>
+    <h2>Dynamic gain control, good design, currently unreachable</h2>
+    <p>Rather than assume a fixed input level, the audio analyzer tracks a running noise floor (drifting down slowly when quiet, up otherwise) and a running max volume, and normalizes every frequency-band reading against the gap between them. It also compensates for phone hardware: if the mid band is unexpectedly hot relative to bass, typical of a phone speaker/mic's frequency response, it blends mid energy back into the bass reading so the bass visualization doesn't go dead. That's the kind of auto-calibration that separates a demo that works in one quiet room from one that adapts to whatever mic it's actually running on. None of it currently executes, because of what follows.</p>
   </section>
 
   <section>
     <h2>Why the microphone doesn't work</h2>
     <div class="finding">
-      <p>In <span class="path">useAudioAnalyzer.ts</span>, the buffer receiving frequency data is sized with <code>new Uint8Array(analyser.frequencyDataLength)</code>. That property doesn't exist on the Web Audio <code>AnalyserNode</code> interface — the correct one is <code>frequencyBinCount</code>. Reading a nonexistent property returns <code>undefined</code>, and <code>new Uint8Array(undefined)</code> silently creates a zero-length array. Every subsequent <code>getByteFrequencyData()</code> call writes into that empty array and produces nothing.</p>
+      <p>In <span class="path">useAudioAnalyzer.ts</span>, the buffer receiving frequency data is sized with <code>new Uint8Array(analyser.frequencyDataLength)</code>. That property doesn't exist on the Web Audio <code>AnalyserNode</code> interface; the correct one is <code>frequencyBinCount</code>. Reading a nonexistent property returns <code>undefined</code>, and <code>new Uint8Array(undefined)</code> silently creates a zero-length array. Every subsequent <code>getByteFrequencyData()</code> call writes into that empty array and produces nothing.</p>
     </div>
-    <p>No exception, no console error, no visual glitch — just a value that's always empty, which is exactly why it survived. It's one fixable line, not an architectural problem: the gain-control logic above it is sound on the page. The lesson I took: the failures that cost the most time aren't the ones that crash, they're the ones that quietly return something empty and let everything downstream keep running.</p>
+    <p>No exception, no console error, no visual glitch, just a value that's always empty, which is exactly why it survived. It's one fixable line, not an architectural problem: the gain-control logic above it is sound on the page. The lesson I took: the failures that cost the most time aren't the ones that crash, they're the ones that quietly return something empty and let everything downstream keep running.</p>
   </section>
 
   <nav class="pager" aria-label="Project pages">
-    <a href="llm-wiki.html">← LLM Wiki</a>
+    <a href="podcast-generator.html">← Podcast Generator</a>
     <a href="trip-planning.html">Trip Planning →</a>
   </nav>
 </main>
 
 <footer class="site-footer">
   <span>Adam Drapkin</span>
-  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="mailto:adamdrapkin@temple.edu">adamdrapkin@temple.edu</a>
   <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
 </footer>
 </body>

@@ -1,4 +1,4 @@
-/* Adam Drapkin — portfolio
+/* Adam Drapkin, portfolio
    Tokens: Paper / Ink / Graphite / Verified / Fault / Pending
    Type: Public Sans (body, headings) + IBM Plex Mono (statuses, specs, data) */
 
@@ -188,7 +188,7 @@ code, .path {
 .mark-fault { color: var(--fault); }
 .mark-pending { color: var(--pending); }
 
-/* Thesis pull-quote — appears on exactly two pages */
+/* Thesis pull-quote: appears on exactly two pages */
 .thesis {
   border-left: 3px solid var(--ink);
   padding: 0.4rem 0 0.4rem 1.4rem;
