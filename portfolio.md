@@ -207,7 +207,7 @@ The client-facing planning document describes a considerably bigger vision: the 
 ---
 
 # PAGE: Experience, Hand & Audio Visualizer
-EXPERIMENT · REACT · TYPESCRIPT · THREE.JS · MEDIAPIPE · WEB AUDIO
+EXPERIMENT · LIVE: [experience-hand-tracking.ai.studio](https://experience-hand-tracking.ai.studio) · REACT · TYPESCRIPT · THREE.JS · MEDIAPIPE · WEB AUDIO
 
  STATUS: HAND TRACKING WORKS · MICROPHONE BROKEN, CAUSE IDENTIFIED
 
