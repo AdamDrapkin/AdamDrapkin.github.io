@@ -283,15 +283,6 @@ code, .path {
 .ai-btn:hover { background: var(--ink); color: var(--paper); }
 .ai-btn.ai-copy { border-style: dashed; }
 .ai-btn.ai-copy[data-copied="true"] { border-style: solid; background: var(--verified); border-color: var(--verified); color: var(--paper); }
-.ai-links {
-  display: flex; flex-wrap: wrap; gap: 0.3rem 1rem;
-  font-family: var(--mono); font-size: 0.78rem;
-  margin-top: 0.9rem; padding-top: 0.9rem;
-  border-top: 1px solid var(--rule);
-}
-.ai-links a { color: var(--graphite); text-decoration: none; }
-.ai-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-
 /* ---- AI reviewer footer line (all pages) ---- */
 .footer-ai {
   width: 100%;
