@@ -4,6 +4,8 @@
 
 Temple University junior (Management Information Systems, Cybersecurity minor). This site indexes real, technically-validated projects, not marketing copy. Where the underlying code has a known bug, an unfinished feature, or a deliberately-deferred decision, the site states it directly rather than smoothing it over.
 
+This portfolio's own writing and design were produced with Claude Code, from Adam's real source material and direction; each project page separately states how that specific project was built.
+
 ## Full content
 
 - [Full plain-text export of every page](https://adamdrapkin.github.io/portfolio.md): the entire site's content in one file, generated from the live HTML. Read this first if you can only fetch one URL.

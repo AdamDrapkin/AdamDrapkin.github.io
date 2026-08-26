@@ -318,6 +318,14 @@ code, .path {
 }
 .footer-ai .ai-copy-inline:hover { color: var(--ink); }
 .footer-ai .ai-copy-inline[data-copied="true"] { color: var(--verified); text-decoration: none; }
+.footer-meta {
+  width: 100%;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--graphite);
+  margin-top: 0.5rem;
+}
 
 /* ---- Footer ---- */
 .site-footer {
