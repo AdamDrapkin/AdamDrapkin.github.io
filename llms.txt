@@ -1,0 +1,30 @@
+# Adam Drapkin
+
+> Portfolio of automation systems and engineering projects, documented against the actual code: what works, what's broken, and what's deliberately deferred.
+
+Temple University junior (Management Information Systems, Cybersecurity minor). This site indexes real, technically-validated projects, not marketing copy. Where the underlying code has a known bug, an unfinished feature, or a deliberately-deferred decision, the site states it directly rather than smoothing it over.
+
+## Full content
+
+- [Full plain-text export of every page](https://adamdrapkin.github.io/portfolio.md): the entire site's content in one file, generated from the live HTML. Read this first if you can only fetch one URL.
+
+## Pages
+
+- [Home](https://adamdrapkin.github.io/)
+- [The Clip Production System](https://adamdrapkin.github.io/clip-production-system.html): flagship project, an n8n + Remotion + Airtable pipeline for short-form video clip production, including a full postmortem of a production failure.
+- [LLM Wiki](https://adamdrapkin.github.io/llm-wiki.html): a Python pipeline compiling X bookmarks into a validated Obsidian knowledge base.
+- [Podcast Generator](https://adamdrapkin.github.io/podcast-generator.html): script-to-publish n8n automation for a podcast production client.
+- [Experience, Hand & Audio Visualizer](https://adamdrapkin.github.io/visualizer.html): a Three.js/MediaPipe visualizer, including an honest writeup of its broken microphone input.
+- [Trip Planning](https://adamdrapkin.github.io/trip-planning.html): the engineering behind a personal cross-country road trip.
+- [Agent Skills](https://adamdrapkin.github.io/agent-skills.html): ten open-source Claude Skills, linked to their full source.
+- [Lovable Projects](https://adamdrapkin.github.io/lovable-projects.html): three projects built with the Lovable AI app builder.
+
+## Source
+
+- [Full source code (GitHub)](https://github.com/AdamDrapkin/AdamDrapkin.github.io)
+- [Source as a zip download](https://github.com/AdamDrapkin/AdamDrapkin.github.io/archive/refs/heads/main.zip)
+- [Agent Skills source (GitHub)](https://github.com/AdamDrapkin/claude-agent-skills)
+
+## Contact
+
+adamdrapkin@temple.edu
