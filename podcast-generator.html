@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast Generator — Adam Drapkin</title>
+<meta name="description" content="Script-to-publish n8n automation for a podcast production client: two intake triggers, three LLM agents, seven RSS publish targets. Audio path built; video path planned, not built.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="podcast-generator.html" aria-current="page">Podcast Generator</a>
+  <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+</nav>
+
+<main id="main">
+  <p class="spec">SYSTEM 02 · N8N · LLM AGENTS · VOICE SYNTHESIS · AIRTABLE · RSS<br>
+  STATUS: <span class="status-verified">AUDIO PATH BUILT</span> — <span class="status-pending">VIDEO PATH PLANNED, NOT BUILT</span> · CLIENT IDENTITY WITHHELD</p>
+
+  <h1>Podcast Generator</h1>
+
+  <p class="lede">An n8n system built for a podcast production client who publishes seven weekly shows across different niches. The client's identity is withheld throughout this page — what's documented is the architecture, which stands on its own: two ways in, three LLM agents, one publish path fanning out to seven RSS feeds.</p>
+
+  <div class="ledger" aria-label="Project ledger">
+    <div class="col works">
+      <h2>Built</h2>
+      <ul>
+        <li>Two intake triggers into one generation pipeline: hourly news-watching and a manual topic form</li>
+        <li>A script agent that enforces an exact structural template, not a vibe</li>
+        <li>A classifier that routes — or fans out — source material across seven shows</li>
+        <li>Voice synthesis → Google Drive → Airtable review queue → approval-gated publish to the right feed, confirmed in Slack</li>
+      </ul>
+    </div>
+    <div class="col deferred">
+      <h2>Planned, not built</h2>
+      <ul>
+        <li>An AI video avatar reading the script on camera</li>
+        <li>A Remotion-built intro/outro pass</li>
+        <li>A direct handoff into the <a href="clip-production-system.html">clip production pipeline</a>, so each episode also produces short clips</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2>Two ways in, one pipeline</h2>
+    <p>An hourly scheduled trigger watches for relevant trending topics via API-sourced tweets and classifies them against each show's niche; a manual form trigger takes direct topic input. Both feed the same chain: script generation, metadata generation, voice synthesis, upload to Google Drive, and an Airtable record marking the episode ready for review. A separate branch handles publishing — once an episode is approved, a switch node routes it to the correct one of seven RSS publish targets and confirms in Slack when it's live.</p>
+  </section>
+
+  <section>
+    <h2>The script agent enforces structure, not style</h2>
+    <p>The script-writing agent doesn't leave pacing to the model's judgment. It enforces an exact template: a 30–45 second intro of 60–90 words that must open with the client's fixed opening line and name a sponsor, a 4:30–5:00 main block of 900–1,100 words with sponsor mentions woven into the teaching rather than read as an ad break, and a 45-second-to-one-minute outro — targeting 1,300–1,500 total words for a roughly 6:30 runtime. The voice checklist states both directions: direct address and repetition for emphasis are required; episode numbers and hedging language ("I think," "maybe") are banned. Sponsor copy must be used word-for-word as supplied, never paraphrased. Word counts are checkable; "sound like the host" is not — so the prompt is built almost entirely from checkable constraints.</p>
+  </section>
+
+  <section>
+    <h2>The classifier is the interesting agent</h2>
+    <p>The agent that decides which of seven shows a piece of source material becomes runs in one of two explicit modes. In <strong>backlog mode</strong>, it picks the single best-fit show from a fixed weekly roster and returns a confidence score and its reasoning. In <strong>live mode</strong>, it instead fans the same tweet out into all seven shows simultaneously, generating a distinct episode angle and confidence score for each — meaning one piece of source material can become up to seven independently-angled scripted episodes, depending on which mode is active. That's the difference between "file this" and "multiply this," implemented as a mode switch on one agent.</p>
+    <p>The metadata agent runs against a structured JSON output parser and enforces platform constraints that read like they came from watching what actually performs: a 40–60 character title with no episode numbers — with a good/bad example pair baked directly into the prompt — and a 500–800 character description built from a fixed hook-then-sponsor-then-schedule template.</p>
+  </section>
+
+  <section>
+    <h2>Built versus planned, stated plainly</h2>
+    <p>The client-facing planning document describes a considerably bigger vision — the video avatar, the Remotion intro/outro pass, the clip handoff. None of that exists in the actual build. What exists is the audio-only path: research → script → voice → metadata → publish. It works, and it's what this page describes. The roadmap is a roadmap.</p>
+  </section>
+
+  <nav class="pager" aria-label="Project pages">
+    <a href="clip-production-system.html">← Clip Production</a>
+    <a href="llm-wiki.html">LLM Wiki →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Planning — Adam Drapkin</title>
+<meta name="description" content="The engineering behind a cross-country family road trip: a shared HTML bundler, a cross-iframe translation integration, one-shot rebuild scripts, and a filtered research methodology.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
+  <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html" aria-current="page">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+</nav>
+
+<main id="main">
+  <p class="spec">PERSONAL · PYTHON · VANILLA JS · LEAFLET · GOOGLE TRANSLATE WIDGET<br>
+  PENNSYLVANIA → CALIFORNIA AND BACK · GLACIER · YELLOWSTONE</p>
+
+  <h1>Trip Planning</h1>
+
+  <p class="lede">A cross-country family road trip, planned with real engineering. This isn't a business system and I'm not going to write it up like one — it's the project where the tooling existed entirely in service of something personal: getting my family across the country and back with guides good enough to trust. The engineering underneath turned out to be some of the most interesting I've done.</p>
+
+  <div class="ledger" aria-label="Project ledger">
+    <div class="col works">
+      <h2>Works</h2>
+      <ul>
+        <li>A generic 820-line bundler that turns standalone HTML guides into one swipeable, self-contained viewer</li>
+        <li>Translation across sandboxed iframes — a problem Google's widget was never built for</li>
+        <li>The guides themselves: researched, specific, and shipped</li>
+      </ul>
+    </div>
+    <div class="col deferred">
+      <h2>Unused by design</h2>
+      <ul>
+        <li>An asset-inliner that works but is switched off — every guide already ships self-contained</li>
+        <li>A Maps API-key injection subsystem with zero placeholders to inject — the guides went keyless instead</li>
+      </ul>
+    </div>
+    <div class="col works">
+      <h2>One-shot by design</h2>
+      <ul>
+        <li>A 530-line script that rebuilt the route page around one winning itinerary, ran once, and was done</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2>The bundler: lazy rendering, not lazy loading</h2>
+    <p>Both eras of the trip run on the same core tool — a Python bundler that takes a set of standalone HTML guide pages and produces one self-contained, swipeable <span class="path">viewer.html</span>. Every slide's full HTML ships in the initial payload as one JSON-serialized array, so nothing is fetched later; what's lazy is the <em>rendering</em>. Each slide sits in an iframe with no content assigned until it scrolls into view — the current slide plus its neighbors — so navigation feels instant without every slide's JS and CSS executing simultaneously at load. The shipped shell — navigation, theme toggle, fullscreen, translate, keyboard hints, bigger tap targets at the mobile breakpoint — renders exactly as the bundler generates it. It reads as a finished piece of UI, not a scaffold.</p>
+  </section>
+
+  <section>
+    <h2>The translation hack — the genuinely non-obvious part</h2>
+    <p>Google's Translate widget is built to run once on a single top-level page. This viewer is N independent HTML documents in sandboxed iframes, and the widget can't reach across that boundary. The fix: inject Google's translate bootstrap into every individual slide <em>before</em> bundling, so each iframe carries its own hidden widget instance — then have the parent page <code>postMessage</code> a language code to every iframe rather than touching Google's API directly. Each slide's injected script polls for the widget's real DOM element — a hidden <code>&lt;select&gt;</code>, since the widget exposes no actual API — and drives it by setting its value and firing a change event. Each slide also posts its own ready signal back to the parent, because <code>srcdoc</code> iframes don't fire <code>onload</code> reliably across browsers, and re-applies a pending translation if the language switched before that slide finished loading. Translating a slideshow of sandboxed iframes with a widget that assumes it owns the whole document — solved with no translation API and no paid service.</p>
+  </section>
+
+  <section>
+    <h2>One-shot scripts, used honestly</h2>
+    <p>The biggest structural change of the pre-California era wasn't done with a reusable tool, and that was the right call. A 530-line script mutates a single existing HTML file in place via targeted string and regex replacement: it tore out ten earlier draft route options and rebuilt the page around one finalized 18-day itinerary, with a full Google Maps JS integration — real markers, directions, four toggleable data layers — that lazy-initializes each map only when its container scrolls into view, so ten-plus map instances don't all load at once. The honest sequence: draft ten candidate routes, pick one, bolt richer map data onto the still-multi-route page, then throw away the other nine and rebuild around the winner. Neither script is reusable; both were meant to run once and be discarded — a more appropriate choice for a mid-project pivot than making the general bundler configurable enough to absorb it.</p>
+    <p>The same honesty applies to the dead code: the bundler has a full API-key-injection subsystem for Google Maps embeds, and there are zero placeholders anywhere in either trip era for it to fill. The guides use free, keyless mapping throughout — Leaflet with OpenTopoMap tiles for the parks, plain Maps deep-links for California points of interest — almost certainly to keep a static file meant for GitHub Pages free of API billing and quota risk. Infrastructure built for a need that went a different direction, noted as such.</p>
+  </section>
+
+  <section>
+    <h2>The research layer</h2>
+    <p>The park guides are built from a stated, filtered methodology: nearly 1,400 TikTok videos and over 250 Instagram reels across 90 keyword searches, plus 25-plus NPS and web sources — run through an explicit activity filter (short walks only, no permits, no paid activities, realistic from the actual campground base) that excluded what failed it rather than silently omitting it. The output has the specificity that only comes from real research: a named trailhead with a warning not to use the main lot because it fills by a specific hour, a live road-conditions phone number, a one-way-road warning that would genuinely strand a driver. It includes dated confirmations — correctly identifying that one park's new ticketed-shuttle system doesn't start until after the planned visit dates, so the trip lands in a verified timing window.</p>
+    <p>The route itself went through a genuine cut: an earlier draft ran an inland loop through Lake Tahoe, Yosemite, and Sequoia, flagged in the planning document as that draft's "backbone challenge" — none of it survived into the final coastal itinerary. And the redwood decision was made with reasons, not vibes: Muir Woods over Redwood National Park, citing the six-plus hours Redwood sits off-route and a matching creator's routing choice as corroboration, while separately flagging the ferry and park reservation systems that sell out weeks ahead and would have broken the trip if ignored.</p>
+  </section>
+
+  <nav class="pager" aria-label="Project pages">
+    <a href="visualizer.html">← Visualizer</a>
+    <a href="agent-skills.html">Agent Skills →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+</footer>
+</body>
+</html>

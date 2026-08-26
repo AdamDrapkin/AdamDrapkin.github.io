@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Wiki — Adam Drapkin</title>
+<meta name="description" content="A Python pipeline that compiles X bookmarks into an interlinked Obsidian wiki — designed around graduated trust in model output: what gets schema-validated, what gets shape-checked, what ships unchecked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
+  <a href="llm-wiki.html" aria-current="page">LLM Wiki</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+</nav>
+
+<main id="main">
+  <p class="spec">SYSTEM 03 · PYTHON · GEMINI VISION · WHISPER · OBSIDIAN<br>
+  STATUS: <span class="status-verified">WORKING PIPELINE</span> — <span class="status-pending">VALIDATION COVERAGE UNEVEN, DOCUMENTED BELOW</span> · <a href="https://github.com/AdamDrapkin/x-bookmark-llm-knowledge-base">SOURCE ON GITHUB</a></p>
+
+  <h1>LLM Wiki — X Bookmark Knowledge Base</h1>
+
+  <p class="lede">A Python pipeline that turns saved X bookmarks into an interlinked Obsidian wiki, automatically. It implements Andrej Karpathy's LLM Wiki pattern — an LLM compiling a personal knowledge base from raw source material — but automates the one step his spec left manual: getting the source material in. Three separate intake pipelines converge on the same four-phase batch engine, and the real content of the project is the validation layer wrapped around every phase, not the generation.</p>
+
+  <blockquote class="thesis">Getting a machine to write pages is easy. Deciding what to believe is the problem.</blockquote>
+
+  <p>Every design decision below is an answer to that problem — and the honest ones are the places where the answer is "we don't check this, on purpose, and here's the tradeoff."</p>
+
+  <div class="ledger" aria-label="Project ledger">
+    <div class="col works">
+      <h2>Works</h2>
+      <ul>
+        <li>Three intake paths — backlog batches, live sync, a 30-minute account monitor — into one engine</li>
+        <li>Deterministic extraction: every write checked for existence and non-trivial size, raw model output preserved to disk before anything touches it</li>
+        <li>Consensus gating: a missing page is only created once 3+ independent sources cite the same concept</li>
+        <li>A lint pass that flags time-sensitive language on pages old enough for it to have gone stale</li>
+        <li>A detector for the model leaking its own reasoning into finished pages</li>
+      </ul>
+    </div>
+    <div class="col broken">
+      <h2>Known limits</h2>
+      <ul>
+        <li>Only one of three QA generation paths runs the schema validator — the other two check less, or nothing</li>
+        <li>The bounded retry accepts its second attempt whether or not it actually passes</li>
+        <li>Every check verifies shape — keys, counts, links, lengths — never whether an answer is true</li>
+        <li>One compile step ships a raw LLM response to a wiki page with no validation at all</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="numbered">
+    <span class="num">01</span>
+    <h2>Extract — no model, no trust needed</h2>
+    <p>Phase 1 is entirely deterministic: pull tweet data, reconstruct threads, download media, fetch linked articles, GitHub repos, and YouTube transcripts. No model call happens here, and every file written is checked afterward for existing and having a non-trivial byte count. When nothing is generated, nothing needs to be believed.</p>
+  </section>
+
+  <section class="numbered">
+    <span class="num">02</span>
+    <h2>Analyze — the first trust decision, made explicit in code</h2>
+    <p>Videos of 120 seconds or less go to Gemini Vision for full multimodal analysis including a transcript. Anything longer gets its audio extracted and sent to Whisper — cheaper, text-only, no visual analysis past that length. That's a cost/capability tradeoff written as a branch in code rather than buried in config. Every model response is written to disk as its own raw JSON artifact before anything downstream touches it, so the original output always exists separately from whatever gets synthesized out of it.</p>
+  </section>
+
+  <section class="numbered">
+    <span class="num">03</span>
+    <h2>Compile — three steps, each trusting the model differently</h2>
+    <p>This is where the thesis lives in the code. Step one is pure deterministic templating — markdown assembled directly from the analysis JSON's keys, including a branch that handles two genuinely different JSON shapes the model produced across different runs. That branch is its own small honest tell: the model's output format drifted at some point, and the code had to be made forgiving of its own upstream generator.</p>
+    <p>Step two hands one LLM call the full assembled context and writes the response straight to a wiki page — <strong>with no validation at all</strong>. If the model hedges or hallucinates a link, it ships; the only safety net is a much later lint pass.</p>
+    <p>Step three — a batched QA call generating question-and-answer pairs across a whole batch of sources — is the one place in the compile phase that checks output against a real schema: exactly five questions per source, five fixed categories, every synthesis question required to contain a real wikilink and cite its sources. On failure it retries exactly once, feeding the specific errors back into a second prompt — and then accepts whatever comes back, pass or fail. That's a deliberate boundary, not an oversight: an unbounded retry loop against a paid API can loop forever on an unfixable request, so the tradeoff is bounded cost over guaranteed-clean output, pushing surviving defects to later validation layers instead of blocking the pipeline. And it's worth being honest about what the check does: it verifies shape — the right keys, the right counts, a wikilink present — never whether an answer is actually true. Automated validation here catches format drift and lazy answers, not fabrication.</p>
+  </section>
+
+  <section class="numbered">
+    <span class="num">04</span>
+    <h2>Finalize — the deterministic backstop</h2>
+    <p>The last phase builds a full link graph and flags broken links, missing frontmatter, and orphan pages. The clever piece is a staleness heuristic: it regex-scans for time-sensitive language — "current," "latest," "state-of-the-art," a bare recent year — and cross-references it against how long ago the page was modified, flagging pages where the model's confident, time-bound claims have statistically likely gone stale. It doesn't fact-check the claim; it flags the kind of language that ages badly and hands it to a human or a future regeneration.</p>
+    <p>The auto-fix step is narrow by policy. Missing frontmatter gets patched with placeholders, but a broken link is never auto-resolved into a stub page — a wiki that auto-stubs every link the model invents would compound errors across batches. Instead, a separate script counts how many times a missing link gets referenced, and a page is only created once three or more independent sources have cited the same concept. Consensus-gating the model's own link generation, so one hallucinated link can't become a permanent page.</p>
+  </section>
+
+  <section>
+    <h2>The failure you can't instruct away</h2>
+    <p>A sync script that regenerates weak content after each batch checks for something specific: literal phrases like "The user wants me to" or "Let me analyze" appearing inside a finished wiki page's body. At some point the model wrote its own internal reasoning into a page that was supposed to contain only a finished article — despite the generation prompt explicitly saying "Write ONLY the wiki article — no preamble, no explanation." The instruction didn't fully prevent the leak, so a script exists whose entire job is detecting the model narrating itself and treating it as corrupted content eligible for regeneration. Some failure modes can't be specified away with better instructions. Sometimes you have to build a detector instead.</p>
+  </section>
+
+  <section>
+    <h2>Three QA paths, honestly</h2>
+    <p>There isn't one QA generation path — there are three, built at different points in the project's evolution, and each trusts the model a different amount. The inline path is schema-validated with the bounded retry described above. A second, event-triggered path only checks that the response parses as JSON — a batch that parses cleanly but fails the schema ships as-is. A third, cron-driven path doesn't call an API at all — it shells out to a CLI as a subprocess and judges success by a clean exit code, which is why a separate standalone audit script exists just to check that path's output after the fact. Read together, they tell the true story: the project kept growing new generation strategies while validation coverage lagged and had to be patched back in — evidence that trusting model output was the recurring, unsolved problem across every iteration, not just the first one.</p>
+  </section>
+
+  <section>
+    <h2>What the output actually looks like</h2>
+    <p>A source page follows a consistent four-section template: a heavily wikilinked summary, key takeaways, referenced concepts with one-line glosses, and a paragraph connecting it to other pages. A concept page generated by the regeneration pass is noticeably thinner — by design. A concept cited by one source stays a short page until more sources reference it, so page depth tracks evidence. The result isn't a uniformly polished wiki; it's one where how much a page says is a function of how much support it has, which is the whole point.</p>
+  </section>
+
+  <nav class="pager" aria-label="Project pages">
+    <a href="podcast-generator.html">← Podcast Generator</a>
+    <a href="visualizer.html">Visualizer →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+</footer>
+</body>
+</html>

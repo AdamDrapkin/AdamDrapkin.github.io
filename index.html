@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Drapkin</title>
+<meta name="description" content="Adam Drapkin — Temple University junior (MIS, Cybersecurity minor). Automation systems, documented honestly: what works, what's broken, and what's deliberately deferred.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html" aria-current="page">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
+  <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+</nav>
+
+<main id="main">
+  <div class="intro">
+    <p class="spec">TEMPLE UNIVERSITY · MANAGEMENT INFORMATION SYSTEMS · CYBERSECURITY MINOR</p>
+    <h1>Adam Drapkin</h1>
+    <p class="lede">I build automation systems, then audit them. Everything on this site was checked against the actual code — every project page opens with a ledger of what works, what's broken, and what's deliberately deferred, because the broken parts are usually where the interesting engineering is.</p>
+  </div>
+
+  <ul class="project-index">
+    <li>
+      <a href="clip-production-system.html">
+        <span class="pi-kicker">System 01 · Flagship</span>
+        <span class="pi-title">The Clip Production System</span>
+        <span class="pi-desc">A three-layer pipeline that finds, validates, renders, and tracks short-form video clips — n8n orchestration, Remotion on AWS Lambda, Airtable, and a deliberately deferred Postgres migration. Includes a full postmortem of the production run where a labeled dedup step shipped duplicate clips to a paid contractor.</span>
+      </a>
+    </li>
+    <li>
+      <a href="podcast-generator.html">
+        <span class="pi-kicker">System 02</span>
+        <span class="pi-title">Podcast Generator</span>
+        <span class="pi-desc">Script-to-publish n8n automation for a podcast production client: two intake triggers, three LLM agents, seven RSS publish targets. The audio path is built and working; the planned video path is not, and this page says so.</span>
+      </a>
+    </li>
+    <li>
+      <a href="llm-wiki.html">
+        <span class="pi-kicker">System 03</span>
+        <span class="pi-title">LLM Wiki — X Bookmark Knowledge Base</span>
+        <span class="pi-desc">A Python pipeline that compiles saved X bookmarks into an interlinked Obsidian wiki, wrapped in a graduated validation layer — schema checks where they're affordable, consensus gates for the model's own link generation, and honest documentation of what ships unchecked.</span>
+      </a>
+    </li>
+    <li>
+      <a href="visualizer.html">
+        <span class="pi-kicker">Experiment</span>
+        <span class="pi-title">Experience — Hand &amp; Audio Visualizer</span>
+        <span class="pi-desc">Three.js visuals driven by MediaPipe hand tracking that works, and a microphone pipeline that doesn't — traced to the one line that kills it.</span>
+      </a>
+    </li>
+    <li>
+      <a href="trip-planning.html">
+        <span class="pi-kicker">Personal</span>
+        <span class="pi-title">Trip Planning</span>
+        <span class="pi-desc">The engineering behind a cross-country family road trip: a shared HTML bundler, a genuinely non-obvious cross-iframe translation integration, one-shot rebuild scripts, and a filtered research methodology.</span>
+      </a>
+    </li>
+    <li>
+      <a href="agent-skills.html">
+        <span class="pi-kicker">Toolkit</span>
+        <span class="pi-title">Agent Skills</span>
+        <span class="pi-desc">Ten Claude Skills — reusable instruction sets that change how an AI approaches a class of problem. Four documented in depth: game theory, meta-reasoning, engineering discipline, and architecture governance.</span>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adrapkin04@gmail.com">adrapkin04@gmail.com</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+</footer>
+</body>
+</html>
