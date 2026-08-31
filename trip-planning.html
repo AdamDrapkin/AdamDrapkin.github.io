@@ -26,7 +26,7 @@
 
 <main id="main">
   <p class="spec">PERSONAL · PYTHON · VANILLA JS · LEAFLET · GOOGLE MAPS (GEOCODING, ROUTES, JS) · GOOGLE TRANSLATE WIDGET<br>
-  PENNSYLVANIA → CALIFORNIA AND BACK · GLACIER · YELLOWSTONE</p>
+  PENNSYLVANIA → CALIFORNIA AND BACK · GLACIER · YELLOWSTONE · BUNDLER: <a href="https://github.com/AdamDrapkin/html-viewer-bundler">SOURCE</a> · <a href="https://adamdrapkin.github.io/html-viewer-bundler/">LIVE DEMO</a></p>
 
   <h1>Trip Planning</h1>
 
@@ -61,6 +61,7 @@
     <h2>The bundler: lazy rendering, not lazy loading</h2>
     <p>Both eras of the trip run on the same core tool, a Python bundler that takes a set of standalone HTML guide pages and produces one self-contained, swipeable <span class="path">viewer.html</span>. Every slide's full HTML ships in the initial payload as one JSON-serialized array, so nothing is fetched later; what's lazy is the <em>rendering</em>. Each slide sits in an iframe with no content assigned until it scrolls into view (the current slide plus its neighbors), so navigation feels instant without every slide's JS and CSS executing simultaneously at load. The shipped shell, navigation, theme toggle, fullscreen, translate, keyboard hints, bigger tap targets at the mobile breakpoint, renders exactly as the bundler generates it. It reads as a finished piece of UI, not a scaffold.</p>
     <p>The bundler itself is written to be configuration-driven rather than hardcoded to one trip. It supports either auto-discovering every HTML file in a folder and sorting alphabetically, or an explicit, manually ordered file list when sequence matters more than convenience, which is the mode both trip eras actually use. A design-tokens block at the top of the generated viewer's CSS keeps the shell's own look (not the guides' content, the surrounding chrome) centralized in one place rather than scattered through the generation logic, so changing the viewer's appearance never means hunting through string-building code.</p>
+    <p>Because it was already written to be generic, I pulled it out into its own <a href="https://github.com/AdamDrapkin/html-viewer-bundler">public, MIT-licensed repo</a>, with the trip-specific defaults replaced by a working example anyone can run immediately, plus the API-key-injection pattern documented as a standalone example. There's a <a href="https://adamdrapkin.github.io/html-viewer-bundler/">live demo</a> built from that example, no setup required to see it work.</p>
   </section>
 
   <section>
