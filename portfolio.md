@@ -210,7 +210,7 @@ The client-facing planning document describes a considerably bigger vision: the 
 # PAGE: Coffee CFO Engine
 SYSTEM 04 · PYTHON · SQLITE · MACOS VISION OCR · GEMINI CHAT (ANTIGRAVITY) · OBSIDIAN
 
-STATUS: WORKED THROUGH 14 GAME WEEKS · CLOSED BY CHOICE · REPOSITORY IS PRIVATE, SHARED ON REQUEST
+STATUS: WORKED THROUGH 14 GAME WEEKS · CLOSED BY CHOICE · SOURCE ON GITHUB: https://github.com/AdamDrapkin/coffee-cfo-engine · NONCOMMERCIAL LICENSE
 
 ## Coffee CFO Engine
 A persistent CFO for a business simulation. I played Coffee Inc. 2+ (an Apple Arcade game) and wanted a chat assistant that remembered my company from one week to the next. Chats forget, so I built the memory: programs read every screenshot, a plain-text ledger records every number, a SQLite database answers the arithmetic, and the chat is only asked for judgment. It ran for fourteen in-game weeks over two days of building, and then I closed it.
