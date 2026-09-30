@@ -19,6 +19,7 @@ I build automation systems, then audit them. Everything on this site was checked
 - [System 01 · Flagship The Clip Production System A three-layer pipeline that finds, validates, renders, and tracks short-form video clips: n8n orchestration, Remotion on AWS Lambda, Airtable, and a deliberately deferred Postgres migration. Includes a full postmortem of the production run where a labeled dedup step shipped duplicate clips to a paid contractor.](https://adamdrapkin.github.io/clip-production-system.html)
 - [System 02 LLM Wiki, X Bookmark Knowledge Base A Python pipeline that compiles saved X bookmarks into an interlinked Obsidian wiki, following Andrej Karpathy's LLM Wiki pattern. Wrapped in a graduated validation layer: schema checks where they're affordable, consensus gates for the model's own link generation, and honest documentation of what ships unchecked.](https://adamdrapkin.github.io/llm-wiki.html)
 - [System 03 Podcast Generator Script-to-publish n8n automation for a podcast production client: two intake triggers, three LLM agents, seven RSS publish targets. The audio path is built and working; the planned video path is not, and this page says so.](https://adamdrapkin.github.io/podcast-generator.html)
+- [System 04 Coffee CFO Engine A Python engine, an append-only plain-text ledger and a SQLite layer that gave a Gemini chat a memory while I played a business simulation. Worked through 14 game weeks, then closed by choice.](https://adamdrapkin.github.io/coffee-cfo-engine.html)
 - [Experiment Experience, Hand & Audio Visualizer Three.js visuals driven by MediaPipe hand tracking that works, and a microphone pipeline that doesn't, traced to the one line that kills it.](https://adamdrapkin.github.io/visualizer.html)
 - [Personal Trip Planning The engineering behind a cross-country family road trip: a shared HTML bundler, a traffic-aware Google Maps integration, a genuinely non-obvious cross-iframe translation hack, and a filtered, API-driven research methodology.](https://adamdrapkin.github.io/trip-planning.html)
 - [Toolkit Agent Skills Ten Claude Skills, reusable instruction sets that change how an AI approaches a class of problem. Four documented in depth: game theory, meta-reasoning, engineering discipline, and architecture governance. All ten open source.](https://adamdrapkin.github.io/agent-skills.html)
@@ -203,6 +204,68 @@ Once the script and metadata clear generation, audio synthesis runs through a vo
 
 ### Built versus planned, stated plainly
 The client-facing planning document describes a considerably bigger vision: the video avatar, the Remotion intro/outro pass, the clip handoff. None of that exists in the actual build. What exists is the audio-only path: research, script, voice, metadata, publish. It works, and it's what this page describes. The roadmap is a roadmap.
+
+---
+
+# PAGE: Coffee CFO Engine
+SYSTEM 04 · PYTHON · SQLITE · MACOS VISION OCR · GEMINI CHAT (ANTIGRAVITY) · OBSIDIAN
+
+STATUS: WORKED THROUGH 14 GAME WEEKS · CLOSED BY CHOICE · REPOSITORY IS PRIVATE, SHARED ON REQUEST
+
+## Coffee CFO Engine
+A persistent CFO for a business simulation. I played Coffee Inc. 2+ (an Apple Arcade game) and wanted a chat assistant that remembered my company from one week to the next. Chats forget, so I built the memory: programs read every screenshot, a plain-text ledger records every number, a SQLite database answers the arithmetic, and the chat is only asked for judgment. It ran for fourteen in-game weeks over two days of building, and then I closed it.
+The simulation is a toy. The problem is not: any business that wants an LLM to reason over its own records has to decide what the model remembers, what a program computes, and what nobody is allowed to overwrite. This project is one worked example of those decisions, including the ones I got wrong.
+
+### Works
+- A week of 25 to 28 screenshots is read in parallel by macOS Vision OCR, parsed by deterministic code, cross-checked by a second reader, and filed in 3 to 10 seconds (about 30 when it has to wait for iCloud uploads to settle)
+- An append-only ledger of about 450 dated records; a correction is a new record, never an edit, and a validator rejects any number that was not on a screen or in my words
+- A SQLite database rebuilt from the ledger after every filing, with a fallback to the ledger when it is behind, and a golden-answer test that catches drift
+- 129 automated tests, plus code-health rules enforced by a test (file length, import cycles, no silent exception handling)
+- Self-repair hooks for the chat: it can teach the engine a new settings-screen layout from data, run a fixed set of automatic repairs, and log anything needing real code
+
+### Known limits
+- The chat (Gemini in Google's Antigravity) skipped steps I wrote into its instructions: it did not teach layouts when told to, it put unsourced percentages in answers, and it once called two coffee blends identical when their pictures differed
+- OCR cannot read icons. The blend flavor radar has no program that measures it; that is logged as an open engine issue, and the chat reads it by eye
+- I verified everything I could from a coding assistant, but not how the chat behaves inside its own sandbox, only the files it left behind
+- The final step of the database plan (making it the only source of truth) was deliberately never done
+- Some game figures repeated to the dollar across weeks. I flagged them as unverified; I never found out whether that was the game or stale screenshots
+
+### How this was built
+I directed the project and played the game: I decided what the CFO should know, what it must never do, what counted as a bad answer, and I reviewed every week's output and pasted the failures back. The engine, the tests and the documentation were written by Claude Code from that direction. The weekly chat itself ran on Gemini inside Google's Antigravity app. I am saying this plainly because the interesting part of the project is the division of labor between the model and the code, and that division applies to who built it too.
+
+### The problem: a chat that re-reads images is slow and forgetful
+The first approach was the obvious one: paste screenshots into the chat and ask. One early week took 27.7 minutes because the chat opened 28 images one at a time, wandered through source code, and wrote its own script. It also forgot everything the next day. Both problems have the same fix: move every mechanical task out of the model. Reading pixels, adding numbers, comparing weeks and remembering history are all things a program does better, faster and repeatably.
+
+### The week engine
+One command does the mechanical work. It waits until iCloud has finished syncing the uploads, reads every screenshot in parallel with a compiled Swift OCR helper, classifies each screen from its text, and runs a parser for that layout. A second, faster reader cross-checks the digits. Values that disagree, or that do not add up (operating plus investing plus financing cash flow must equal net cash flow), are flagged rather than filed. What survives goes through the validator into the ledger, and the engine prints a packet for the chat: the week's figures against last week, what changed, decisions still open, reviews on record, the calendar date and season, and a list of what could be wrong this week.
+The chat then does what it is good at. It reads the packet, forms a judgment, and answers in a fixed format that a filer checks: required headings, a minimum length, and a scan for dollar figures that appear nowhere on a screen or in the packet.
+
+### A plain-text ledger as memory
+Every number read from a screen becomes a dated Markdown note with a source. Nothing is overwritten. When something filed turns out to be false (a garbled newspaper headline, advice to "train floor staff" when the game has no training), the fix is a correction record plus an amendment, and the corrections in force are printed at the top of every later packet so the chat stops repeating the old claim. Plain text was the right choice for the memory a language model reads: it is human-checkable, diffable in git, and needs no schema to be useful on day one.
+
+### The SQLite layer, and why the model never writes SQL
+Text is a poor place to ask "how did cold drinks trend across eight weeks". So I added a SQLite database (46 tables, counting its full-text-search tables, plus views such as week-over-week comparisons and open decisions). It is a derived copy: after every filing the whole database is rebuilt from the ledger inside one transaction, and reads use it only while a signature of the ledger matches, otherwise they fall back to the ledger. It lives outside the iCloud folder, and a health check refuses to run if it is inside one; SQLite's documentation notes that write-ahead logging needs all processes on the same host and does not work over a network filesystem (3).
+The chat does not write SQL. It calls fixed commands that run fixed queries. That is deliberate: published evaluations of text-to-SQL show a large gap between models and people on realistic databases (2), and in a finance context a confidently wrong query is worse than no answer.
+
+### Self-repair, with limits
+I did not want to come back to a coding assistant every time something new appeared, so I gave the chat three levers that are data, not code. It can write a layout rule for a recurring settings screen; the engine accepts the rule only if, run on the real screen text, it reproduces the values the chat read by eye, and refuses it if it would also match a screen an existing parser reads. A single command runs fixed repairs (refresh the database, delete old screenshots, clear harmless noise from the problem log, check that every command and file named in the skill documents still exists). And anything that needs real code is appended once to an issues page instead of being patched in a chat.
+Those are the limits on purpose. A chat with permission to edit the engine is how the project's worst day happened.
+
+### Where it broke
+I ran week 7 from my coding assistant when I had meant to run it in the chat. It filed a garbled backfill of old weeks into the ledger, I stopped it, and a reset of my own erroneous records was needed. The rule that came out of it: a week that I am running in the chat is not touched from anywhere else, and re-reads of archived screens are logging-only.
+Other failures, each of which became a check: a new week's blend was misread as a market price spike (now the packet lists the blend and wage in use); the chat recommended staff training that the game does not offer (now a confirmed-facts page with a guard); a top-seller claim omitted the real best seller (now the filer checks claims against the week's ranking); the analysis credited a new Wi-Fi tier with a sales rise when every item rose by the same percent (now a rule against unproven causes); and a sandbox denial that the engine logged as an error across several weekly runs before I realized the chat simply cannot open a database file the worker can.
+
+### The pattern in a real business
+This is a small model of a structure that shows up wherever an LLM reasons over company records. Retrieval-augmented generation, introduced in a 2020 NeurIPS paper, combines a model's built-in knowledge with a non-parametric memory it can look things up in (1). A knowledge base of readable documents plays that role: policies, past decisions, reviews, meeting notes, the things where the narrative and its provenance matter. A SQL database plays the other role: totals, joins, constraints and history, where the answer has to be exactly right and reproducible. In a finance team the equivalents are the close binder and the general ledger; in support, the ticket notes and the ticket table; in operations, the runbook and the metrics store.
+The practical lessons from the project map directly. Let programs compute and let the model judge. Make the record append-only, so a correction is visible instead of silent. Keep the derived database rebuildable from the source of truth, with a fallback when it is stale. Do not give the model a pen for the system of record; give it a narrow door (a validator) that refuses what it cannot source. And measure the model's obedience, not its intelligence: most of my defects were instructions it was given and did not follow, which is why every rule that mattered ended up enforced in code, not in prose.
+
+### Why I stopped
+The game was supposed to be the fun part. By week 14 I was spending more time maintaining the machine that helped me play than playing. The system worked, the tests passed and the remaining problems (mainly measuring pictures) were real engineering, not hours I wanted to spend. Closing it was the right call, and it left behind a worked example that I can point to.
+
+### Sources
+- Lewis, P., Perez, E., Piktus, A., et al. (2020). "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." NeurIPS 2020. arxiv.org/abs/2005.11401
+- Li, J., et al. (2023). "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs" (BIRD). As reported in summaries of the benchmark, GPT-4 reached about 55% execution accuracy with domain hints against about 93% for people. arxiv.org/abs/2305.03111
+- SQLite documentation. "Write-Ahead Logging." sqlite.org/wal.html
 
 ---
 

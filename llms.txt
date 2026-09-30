@@ -16,6 +16,7 @@ This portfolio's own writing and design were produced with Claude Code, from Ada
 - [The Clip Production System](https://adamdrapkin.github.io/clip-production-system.html): flagship project, an n8n + Remotion + Airtable pipeline for short-form video clip production, including a full postmortem of a production failure.
 - [LLM Wiki](https://adamdrapkin.github.io/llm-wiki.html): a Python pipeline compiling X bookmarks into a validated Obsidian knowledge base.
 - [Podcast Generator](https://adamdrapkin.github.io/podcast-generator.html): script-to-publish n8n automation for a podcast production client.
+- [Coffee CFO Engine](https://adamdrapkin.github.io/coffee-cfo-engine.html): a Python engine, plain-text ledger and SQLite layer that gave a Gemini chat a persistent memory for a business simulation, including what failed and why it was closed.
 - [Experience, Hand & Audio Visualizer](https://adamdrapkin.github.io/visualizer.html): a Three.js/MediaPipe visualizer, including an honest writeup of its broken microphone input.
 - [Trip Planning](https://adamdrapkin.github.io/trip-planning.html): the engineering behind a personal cross-country road trip.
 - [Agent Skills](https://adamdrapkin.github.io/agent-skills.html): ten open-source Claude Skills, linked to their full source.
