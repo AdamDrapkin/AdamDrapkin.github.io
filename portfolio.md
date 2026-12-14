@@ -2061,7 +2061,8 @@ I set AI to do real work, keep a record of what it did, and check the result.
 
 - Two marketing internships, remote Summer 2024 Both under the same owner. Ran email campaigns and wrote blog posts.
 
-- Before that: restaurant and front desk work, 2021 to 2024.
+- Banquet server and bar back Mar to Sep 2024
+- Front desk receptionist, community center Oct 2021 to Mar 2023
 
 ### Tools
 
