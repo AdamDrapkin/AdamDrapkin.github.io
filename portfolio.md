@@ -2048,6 +2048,7 @@ I set AI to do real work, keep a record of what it did, and check the result.
 ### Work
 
 - Founder, Synteo LLC 2025 to now
+- Event server, part-time Sep 2026 to now
 - Project coordinator, remote Sep 2024 to Oct 2025, 30 to 40 hours a week Ran projects across several small companies. Built the decks, forms, onboarding documents and CRM records. Set up and published seven weekly podcasts, then automated the scripts. Trained others to do the work. A project internship at a second small company, from March 2025, was part of this job: it turned client information into contracts and finished documents.
 
 - Two marketing internships, remote Summer 2024 Both under the same owner. Ran email campaigns and wrote blog posts.
