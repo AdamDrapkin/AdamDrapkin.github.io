@@ -345,7 +345,7 @@ It listed 2 critical findings, 12 high, 9 medium and 5 low. The ones that matter
 - 21 of 100 ready emails broke my own rule and still passed the send gate.
 - The rules and the checks were written by the same sessions they were meant to hold.
 What it told me to do: send nothing that Monday, and run three small tests before a 600-email trial in January. One of them was to talk to three to five real owners.
-The send cap went to 0 the same morning. Its 28 findings and 20 other points became 48 lessons, with 17 new rules. Then the study looked again: "still doubtful." I stopped selling, and on Dec 13 I paused Synteo to look for a job.
+The send cap went to 0 the same morning. Its 28 findings and 20 other points became 48 lessons, with 17 new rules. Then the study looked again: "still doubtful." I stopped selling, and on Dec 13 I started looking for a job.
 
 ### My part
 Claude Code wrote the code, the rules and the sites. I directed it: of the 446 rule rows, 371 are tagged as raised by me and 48 as raised by Claude. The audit was my call, and so was stopping.
@@ -2056,7 +2056,7 @@ I set AI to do real work, keep a record of what it did, and check the result.
 
 ### Work
 
-- Founder, Synteo LLC 2025 to now (paused Dec 2026)
+- Founder, Synteo LLC 2025 to now
 - Project coordinator, remote Sep 2024 to Oct 2025, 30 to 40 hours a week Ran projects across several small companies. Built the decks, forms, onboarding documents and CRM records. Set up and published seven weekly podcasts, then automated the scripts. Trained others to do the work. A project internship at a second small company, from March 2025, was part of this job: it turned client information into contracts and finished documents.
 
 - Two marketing internships, remote Summer 2024 Both under the same owner. Ran email campaigns and wrote blog posts.
