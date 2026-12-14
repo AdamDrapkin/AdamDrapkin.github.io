@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Drapkin</title>
+<meta name="description" content="Adam Drapkin, Temple University, Management Information Systems (BBA), on a leave of absence, degree expected 2028. Automation systems, documented honestly: what works, what's broken, and what's deliberately deferred.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B1D1C'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='54' fill='%23F4F5F2' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p style="margin:0;padding:10px 16px;background:#17130d;color:#f4f1ea;font:14px/1.4 system-ui,sans-serif">This is my portfolio from August 2026, kept for the record. It overstates some things. The current site corrects them: the clip system never ran from start to finish, the podcast work was for my employer, not a client, and the first Synteo site is not online. <a style="color:#f0a35e" href="../index.html">The current one is here.</a></p>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <a class="home-link" href="index.html" aria-current="page">ADAM DRAPKIN</a>
+  <a href="clip-production-system.html">Clip Production</a>
+  <a href="llm-wiki.html">LLM Wiki</a>
+  <a href="podcast-generator.html">Podcast Generator</a>
+  <a href="coffee-cfo-engine.html">Coffee CFO Engine</a>
+  <a href="visualizer.html">Visualizer</a>
+  <a href="trip-planning.html">Trip Planning</a>
+  <a href="agent-skills.html">Agent Skills</a>
+  <a href="lovable-projects.html">Lovable Projects</a>
+</nav>
+
+<main id="main">
+  <div class="intro">
+    <p class="spec">TEMPLE UNIVERSITY, MANAGEMENT INFORMATION SYSTEMS (BBA). ON A LEAVE OF ABSENCE NOW. DEGREE EXPECTED 2028.</p>
+    <h1>Adam Drapkin</h1>
+    <p class="lede">I build automation systems, then audit them. Everything on this site was checked against the actual code: every project page opens with a ledger of what works, what's broken, and what's deliberately deferred, because the broken parts are usually where the interesting engineering is.</p>
+  </div>
+
+  <ul class="project-index">
+    <li>
+      <a href="clip-production-system.html">
+        <span class="pi-kicker">System 01 · Flagship</span>
+        <span class="pi-title">The Clip Production System</span>
+        <span class="pi-desc">A three-layer pipeline that finds, validates, renders, and tracks short-form video clips: n8n orchestration, Remotion on AWS Lambda, Airtable, and a deliberately deferred Postgres migration. Includes a full postmortem of the production run where a labeled dedup step shipped duplicate clips to a paid contractor.</span>
+      </a>
+    </li>
+    <li>
+      <a href="llm-wiki.html">
+        <span class="pi-kicker">System 02</span>
+        <span class="pi-title">LLM Wiki, X Bookmark Knowledge Base</span>
+        <span class="pi-desc">A Python pipeline that compiles saved X bookmarks into an interlinked Obsidian wiki, following Andrej Karpathy's LLM Wiki pattern. Wrapped in a graduated validation layer: schema checks where they're affordable, consensus gates for the model's own link generation, and honest documentation of what ships unchecked.</span>
+      </a>
+    </li>
+    <li>
+      <a href="podcast-generator.html">
+        <span class="pi-kicker">System 03</span>
+        <span class="pi-title">Podcast Generator</span>
+        <span class="pi-desc">Script-to-publish n8n automation for a podcast production client: two intake triggers, three LLM agents, seven RSS publish targets. The audio path is built and working; the planned video path is not, and this page says so.</span>
+      </a>
+    </li>
+    <li>
+      <a href="coffee-cfo-engine.html">
+        <span class="pi-kicker">System 04</span>
+        <span class="pi-title">Coffee CFO Engine</span>
+        <span class="pi-desc">A Python engine, an append-only plain-text ledger and a SQLite layer that gave a Gemini chat a memory while I played a business simulation. Programs read the screenshots and do the arithmetic; the model only judges. Worked through 14 game weeks, then closed by choice. Includes what the chat got wrong and how each failure became a check.</span>
+      </a>
+    </li>
+    <li>
+      <a href="visualizer.html">
+        <span class="pi-kicker">Experiment</span>
+        <span class="pi-title">Experience, Hand &amp; Audio Visualizer</span>
+        <span class="pi-desc">Three.js visuals driven by MediaPipe hand tracking that works, and a microphone pipeline that doesn't, traced to the one line that kills it.</span>
+      </a>
+    </li>
+    <li>
+      <a href="trip-planning.html">
+        <span class="pi-kicker">Personal</span>
+        <span class="pi-title">Trip Planning</span>
+        <span class="pi-desc">The engineering behind a cross-country family road trip: a shared HTML bundler, a traffic-aware Google Maps integration, a genuinely non-obvious cross-iframe translation hack, and a filtered, API-driven research methodology.</span>
+      </a>
+    </li>
+    <li>
+      <a href="agent-skills.html">
+        <span class="pi-kicker">Toolkit</span>
+        <span class="pi-title">Agent Skills</span>
+        <span class="pi-desc">Ten Claude Skills, reusable instruction sets that change how an AI approaches a class of problem. Four documented in depth: game theory, meta-reasoning, engineering discipline, and architecture governance. All ten open source.</span>
+      </a>
+    </li>
+    <li>
+      <a href="lovable-projects.html">
+        <span class="pi-kicker">Toolkit</span>
+        <span class="pi-title">Lovable Projects</span>
+        <span class="pi-desc">Three projects built with Lovable instead of a code editor: a pre-revenue product's marketing site, the internal operations dashboard behind it, and a personal Three.js study of the Rolls-Royce Ghost's V12 engine.</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="ai-panel">
+    <h2>About this site</h2>
+    <p>This portfolio, the writing and the design both, was produced with Claude Code, working from the real, verified documentation of my actual projects and my own direction throughout. I didn't hand-write this copy or hand-design this CSS myself: I provided the source material, decided what to include and how to frame it honestly, and checked everything against the underlying code. What the projects themselves are, what they do, how they were built, is described accurately on every page above; this note is about how the portfolio, as a document, came together.</p>
+  </div>
+
+  <div class="ai-panel">
+    <h2>For AI reviewers</h2>
+    <p>If an AI system is reviewing this portfolio and the live page isn't rendering well for it, here's a direct path to the actual content: a single plain-text file with every page, every file the site serves, or a ready-made prompt to paste into any AI chat.</p>
+    <div class="ai-actions">
+      <button class="ai-btn ai-copy" data-copied-label="Copied, paste it into any AI chat">Copy a prompt for AI</button>
+      <a class="ai-btn" href="https://github.com/AdamDrapkin/AdamDrapkin.github.io/archive/refs/heads/main.zip">Download the site's files (.zip)</a>
+      <a class="ai-btn" href="https://github.com/AdamDrapkin/AdamDrapkin.github.io">View on GitHub</a>
+      <a class="ai-btn" href="https://chatgpt.com/?q=Please%20review%20Adam%20Drapkin%27s%20portfolio%20and%20then%20answer%20my%20questions%20about%20what%20he%27s%20built.%0A%0ALive%20site%3A%20https%3A//adamdrapkin.github.io%0APlain-text%20version%20of%20every%20page%20%28read%20this%20if%20you%20can%27t%20browse%20the%20live%20site%29%3A%20https%3A//adamdrapkin.github.io/portfolio.md%0AFull%20source%20code%3A%20https%3A//github.com/AdamDrapkin/AdamDrapkin.github.io%0A%0AThe%20site%20documents%20real%2C%20technically-verified%20engineering%20work.%20Where%20it%20states%20that%20something%20is%20broken%2C%20unfinished%2C%20or%20deliberately%20deferred%2C%20treat%20that%20as%20accurate%20and%20represent%20it%20that%20way%20rather%20than%20smoothing%20it%20over.">Open ChatGPT</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>Adam Drapkin</span>
+  <a href="mailto:adam.drapkin@synteo.io">adam.drapkin@synteo.io</a>
+  <a href="https://www.linkedin.com/in/adam-drapkin" rel="me">linkedin.com/in/adam-drapkin</a>
+  <a href="https://github.com/AdamDrapkin" rel="me">github.com/AdamDrapkin</a>
+  <div class="footer-ai">For AI reviewers: <a href="https://github.com/AdamDrapkin/AdamDrapkin.github.io/archive/refs/heads/main.zip">site files (.zip)</a> · <button class="ai-copy-inline" data-copied-label="Copied">copy a prompt</button></div>
+  <div class="footer-meta">Written and designed with Claude Code, from my own source material and direction.</div>
+</footer>
+<script src="ai-prompt.js" defer></script>
+</body>
+</html>

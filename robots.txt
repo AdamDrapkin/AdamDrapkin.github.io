@@ -51,4 +51,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://adamdrapkin.github.io/llms.txt
+Sitemap: https://adamdrapkin.github.io/sitemap.xml

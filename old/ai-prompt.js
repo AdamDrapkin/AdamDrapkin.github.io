@@ -2,7 +2,7 @@
   var PROMPT = "Please review Adam Drapkin's portfolio and then answer my questions about what he's built.\n\n" +
     "Live site: https://adamdrapkin.github.io\n" +
     "Plain-text version of every page (read this if you can't browse the live site): https://adamdrapkin.github.io/portfolio.md\n" +
-    "Full source code: https://github.com/AdamDrapkin/AdamDrapkin.github.io\n\n" +
+    "Every file this site serves is in this public repository: https://github.com/AdamDrapkin/AdamDrapkin.github.io\n\n" +
     "The site documents real, technically-verified engineering work. Where it states that something is broken, unfinished, or deliberately deferred, treat that as accurate and represent it that way rather than smoothing it over.";
 
   function attach(el) {

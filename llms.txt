@@ -1,8 +1,8 @@
 # Adam Drapkin
 
-> Portfolio of automation systems and engineering projects, documented against the actual code: what works, what's broken, and what's deliberately deferred.
+> Portfolio of AI-run systems and engineering projects. Each page opens with what works, what is broken and what is deliberately deferred. The lead project is a web studio Claude ran for seven days, which an audit by a second, separate AI then took apart.
 
-Temple University junior (Management Information Systems, Cybersecurity minor). This site indexes real, technically-validated projects, not marketing copy. Where the underlying code has a known bug, an unfinished feature, or a deliberately-deferred decision, the site states it directly rather than smoothing it over.
+Temple University, Management Information Systems (BBA), on a leave of absence now, degree expected 2028; looking for an AI operations, automation or implementation role, remote first, 30 hours a week, Sunday to Thursday. Authorized to work in the United States, no sponsorship needed. Open to a regular job, or to contract work through his company, Synteo LLC. This site indexes real projects, not marketing copy. Where the underlying code has a known bug, an unfinished feature, or a deliberately-deferred decision, the site states it directly rather than smoothing it over. Every number on the Synteo page names the file it came from; elsewhere a number is counted from files or marked as my own account.
 
 This portfolio's own writing and design were produced with Claude Code, from Adam's real source material and direction; each project page separately states how that specific project was built.
 
@@ -13,21 +13,26 @@ This portfolio's own writing and design were produced with Claude Code, from Ada
 ## Pages
 
 - [Home](https://adamdrapkin.github.io/)
-- [The Clip Production System](https://adamdrapkin.github.io/clip-production-system.html): flagship project, an n8n + Remotion + Airtable pipeline for short-form video clip production, including a full postmortem of a production failure.
-- [LLM Wiki](https://adamdrapkin.github.io/llm-wiki.html): a Python pipeline compiling X bookmarks into a validated Obsidian knowledge base.
-- [Podcast Generator](https://adamdrapkin.github.io/podcast-generator.html): script-to-publish n8n automation for a podcast production client.
+- [Synteo](https://adamdrapkin.github.io/synteo.html): lead project: a one-person web studio run by Claude for seven days, with its numbers, its failures and the audit by a second, separate AI that called it "set up to fail".
+- [Content Rewards](https://adamdrapkin.github.io/clip-production-system.html): Content Rewards: six connected n8n workflows, 189 steps, built to turn long video into clips. It never ran from start to finish. With a postmortem and the loops that have no limit. It also sorts what I can prove about posting clips (on record), what I only remember (from memory) and what is unclear; nothing from the last two lists is a plain fact.
 - [Coffee CFO Engine](https://adamdrapkin.github.io/coffee-cfo-engine.html): a Python engine, plain-text ledger and SQLite layer that gave a Gemini chat a persistent memory for a business simulation, including what failed and why it was closed.
-- [Experience, Hand & Audio Visualizer](https://adamdrapkin.github.io/visualizer.html): a Three.js/MediaPipe visualizer, including an honest writeup of its broken microphone input.
-- [Trip Planning](https://adamdrapkin.github.io/trip-planning.html): the engineering behind a personal cross-country road trip.
-- [Agent Skills](https://adamdrapkin.github.io/agent-skills.html): ten open-source Claude Skills, linked to their full source.
+- [Podcast Generator](https://adamdrapkin.github.io/podcast-generator.html): an n8n workflow built for the job I had in 2025 that writes, checks and voices 60-second episodes. Retired.
+- [Operations Dashboard](https://adamdrapkin.github.io/ops-dashboard.html): an internal dashboard built with Lovable over a Postgres database, with 43 access policies across 10 tables and almost no tests.
+- [LLM Wiki, X Bookmark Knowledge Base](https://adamdrapkin.github.io/llm-wiki.html): a Python pipeline compiling X bookmarks into an Obsidian wiki, with a validation layer.
+- [n8n workflows](https://adamdrapkin.github.io/n8n-workflows.html): seven workflows kept and explained, 196 steps. None is running today.
+- [Agent Skills](https://adamdrapkin.github.io/agent-skills.html): ten Claude Skills, all public on GitHub.
+- [Grand American Loop](https://adamdrapkin.github.io/trip-planning.html): Grand American Loop: the tooling behind a cross-country family road trip plan.
 - [Lovable Projects](https://adamdrapkin.github.io/lovable-projects.html): three projects built with the Lovable AI app builder.
+- [Experience, Hand & Audio Visualizer](https://adamdrapkin.github.io/visualizer.html): a Three.js/MediaPipe visualizer, including an honest writeup of its broken microphone input.
+- [About](https://adamdrapkin.github.io/about.html): who I am, what I'm looking for and how to reach me.
+- [Resume](https://adamdrapkin.github.io/resume.html): AI operations and automation: projects, work, tools and school.
 
 ## Source
 
-- [Full source code (GitHub)](https://github.com/AdamDrapkin/AdamDrapkin.github.io)
-- [Source as a zip download](https://github.com/AdamDrapkin/AdamDrapkin.github.io/archive/refs/heads/main.zip)
+- [Every file this site serves (public GitHub repository)](https://github.com/AdamDrapkin/AdamDrapkin.github.io)
+- [The site's built files as a zip download](https://github.com/AdamDrapkin/AdamDrapkin.github.io/archive/refs/heads/main.zip)
 - [Agent Skills source (GitHub)](https://github.com/AdamDrapkin/claude-agent-skills)
 
 ## Contact
 
-adamdrapkin@temple.edu
+adam.drapkin@synteo.io
