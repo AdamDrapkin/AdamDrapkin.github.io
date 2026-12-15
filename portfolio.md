@@ -2053,9 +2053,9 @@ I set AI to do real work, keep a record of what it did, and check the result.
 
 - Two marketing internships, remote Summer 2024 Both under the same owner. Ran email campaigns and wrote blog posts.
 
-- Banquet server and bar back Mar to Sep 2024 Prep, busing and setup. I confirmed guest orders and passed them to the manager or event coordinator, who took them to the kitchen.
+- Banquet server and bar back Mar to Sep 2024 I set up the room, prepped, served and bused. I confirmed guest orders and passed them to the manager or event coordinator, who took them to the kitchen. At the end I took everything down and got the room ready for the next event.
 
-- Front desk receptionist, community center Oct 2021 to Mar 2023 Checked members' cards at the door, let valid ones in, and turned away expired ones until they paid. Answered the phones.
+- Front desk receptionist, community center Oct 2021 to Mar 2023 Managed memberships. Checked members' cards at the door, let valid ones in, and turned away expired ones until they paid. Answered the phones, sold memberships and updated member files.
 
 ### Tools
 
