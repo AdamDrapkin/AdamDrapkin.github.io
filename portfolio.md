@@ -2048,14 +2048,21 @@ I set AI to do real work, keep a record of what it did, and check the result.
 ### Work
 
 - Founder, Synteo LLC 2025 to now
-- Event server, part-time Sep 2026 to now
+- Event server, Terrain, Doylestown, PA, part-time Sep 2026 to now Set up event spaces before guests arrive: tables, napkins, place settings and service stations, to the event's plan. Serve buffet, plated and family-style meals and drinks, and keep tables cleared and reset. Take guest orders to the expo and work with the kitchen, bar and the events coordinator so each course goes out on time. Break down the room after the event and leave it ready for the next one.
+
 - Project coordinator, remote Sep 2024 to Oct 2025, 30 to 40 hours a week Ran projects across several small companies. Built the decks, forms, onboarding documents and CRM records. Set up and published seven weekly podcasts, then automated the scripts. Trained others to do the work. A project internship at a second small company, from March 2025, was part of this job: it turned client information into contracts and finished documents.
 
-- Two marketing internships, remote Summer 2024 Both under the same owner. Ran email campaigns and wrote blog posts.
+- Project manager intern, Fed Science.IO, part-time, remote May to Oct 2025 Worked as the direct contact for the CEO on company projects, from start to finish. The internship came through my project coordinator job, and its hours are part of that job's 30 to 40 a week.
 
-- Banquet server and bar back Mar to Sep 2024 I set up the room, prepped, served and bused. I confirmed guest orders and passed them to the manager or event coordinator, who took them to the kitchen. At the end I took everything down and got the room ready for the next event.
+- Marketing intern, The Profit Lab, remote Jun to Aug 2024 One-person marketing team: wrote and sent the company's email campaigns, testing subject lines and send times; open rates rose from about 5 percent to 15 to 20 percent, tracked in Go High Level. Wrote blog posts for the company website.
 
-- Front desk receptionist, community center Oct 2021 to Mar 2023 Managed memberships. Checked members' cards at the door, let valid ones in, and turned away expired ones until they paid. Answered the phones, sold memberships and updated member files.
+- Marketing intern, Marie Torossian CPA, remote Jun 2024 Wrote and sent the firm's email campaigns, testing subject lines and send times; open rates rose from about 5 percent to 15 to 20 percent, tracked in Go High Level. Wrote blog posts for the firm's website.
+
+- Banquet server and bar back, Fearless Restaurants (the Moshulu) Mar to Sep 2024 Set up banquet rooms before each event: tables, tablecloths, place settings and service stations. Served plated and buffet meals and drinks, and cleared and reset tables during the event. Confirmed guest orders and passed them to the expo, under the manager in charge. As bar back, kept the bar stocked with ice, glassware, beer, wine, liquor and mixers, and kept it clean so the bartenders could keep serving. Broke the room down after each event and got it ready for the next.
+
+- Front desk receptionist, KleinLife (community center) Oct 2021 to Mar 2023 First person members and visitors met: greeted them, checked membership cards at the door and enforced the membership policy. Sold and renewed memberships and took payments at the desk. Answered the phones and questions about programs, classes and hours, and routed calls to the right staff. Kept member records up to date.
+
+- Social media marketing intern, New Heights Chiropractic and Nutrition Apr to May 2023
 
 ### Tools
 
