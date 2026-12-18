@@ -529,6 +529,18 @@ Version 2, 2026-12-18: added since version 1: this version line, and a check tha
 - 9 hook events where a check now runs .claude/settings.json
 - 30 of 33 logged misses still have no working check runs/main-lead/mistakes.md, counted by scripts/misses-check.sh on 2026-12-18
 
+### Rules into checks in 80 seconds
+Measured, partly fixed, still open. A drawn explainer; every figure in it is on this page, with its source.
+Animated explainer, drawn in code. Figures as of Dec 18, 2026, from the page below. Read the video’s words
+
+- Alfred. Good day. I am Alfred. Mr. Drapkin runs a team of AI agents. He wrote them hundreds of rules.
+- Alfred. They read the rules. Then they broke them. So a program counted. On December 16th, of 915 actions, 307 broke a rule. None was stopped.
+- Alfred. Why? A written rule is only a request. Nothing stops an agent from ignoring it.
+- Alfred. So he turned the rules into checks. A check is a small program at the door. It looks at an action before it happens, and it can say no, with a reason.
+- Alfred. Did it work? Partly. On the four checks measured both days, 33.1 percent of actions broke a rule and went through. A day later, 21 percent.
+- Alfred. Now the honest part. That is one day against one day. A start, not proof. And of 33 logged misses, 30 still have no working check.
+- Alfred. Measured. Partly fixed. Still open. Every number and its source is on the page below. I shall be at the door.
+
 ### Limits, first
 Read these before the rest. verdict.md section 6, line 6
 
