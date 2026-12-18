@@ -523,6 +523,7 @@ Chapter 8 · Dec 2026 · Measured, partly fixed, still open.
 
 ## Rules into checks
 I measured how often my Claude agents broke their own written rules, then moved the rules out of the prompt and into checks that run before an action happens.
+Version 2, 2026-12-18: added since version 1: this version line, and a check that compares each figure on this page with its source file and fails when one has changed or is more than 7 days old. Version 1, 2026-12-18, first published.
 
 - 307 of 915 audited actions broke a rule on Dec 16, and none was stopped at the time runs/compliance/daily/2026-12-16.json
 - 9 hook events where a check now runs .claude/settings.json
@@ -2151,9 +2152,9 @@ I set AI to do real work, keep a record of what it did, and check the result.
 
 - Banquet server and bar back, Fearless Restaurants (the Moshulu) Mar to Sep 2024 Set up banquet rooms before each event: tables, tablecloths, place settings and service stations. Served plated and buffet meals and drinks, and cleared and reset tables during the event. Confirmed guest orders and passed them to the expo, under the manager in charge. As bar back, kept the bar stocked with ice, glassware, beer, wine, liquor and mixers, and kept it clean so the bartenders could keep serving. Broke the room down after each event and got it ready for the next.
 
-- Front desk receptionist, KleinLife (community center) Oct 2021 to Mar 2023 First person members and visitors met: greeted them, checked membership cards at the door and enforced the membership policy. Sold and renewed memberships and took payments at the desk. Answered the phones and questions about programs, classes and hours, and routed calls to the right staff. Kept member records up to date.
+- Social media marketing intern, New Heights Chiropractic and Nutrition Apr to May 2023 Made the office's social media, working at their office, and used Adobe Premiere to build it out.
 
-- Social media marketing intern, New Heights Chiropractic and Nutrition Apr to May 2023
+- Front desk receptionist, KleinLife (community center) Oct 2021 to Mar 2023 First person members and visitors met: greeted them, checked membership cards at the door and enforced the membership policy. Sold and renewed memberships and took payments at the desk. Answered the phones and questions about programs, classes and hours, and routed calls to the right staff. Kept member records up to date.
 
 ### Tools
 
