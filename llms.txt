@@ -14,6 +14,7 @@ This portfolio's own writing and design were produced with Claude Code, from Ada
 
 - [Home](https://adamdrapkin.github.io/)
 - [Synteo](https://adamdrapkin.github.io/synteo.html): lead project: a one-person web studio run by Claude for seven days, with its numbers, its failures and the audit by a second, separate AI that called it "set up to fail".
+- [Rules into checks](https://adamdrapkin.github.io/rules-into-checks.html): chapter 8: how often my Claude agents broke their written rules, measured on Dec 16 (307 of 915 audited actions), and the checks that now run outside the model. With its limits first: 30 of 33 logged misses still have no check.
 - [Content Rewards](https://adamdrapkin.github.io/clip-production-system.html): Content Rewards: six connected n8n workflows, 189 steps, built to turn long video into clips. It never ran from start to finish. With a postmortem and the loops that have no limit. It also sorts what I can prove about posting clips (on record), what I only remember (from memory) and what is unclear; nothing from the last two lists is a plain fact.
 - [Coffee CFO Engine](https://adamdrapkin.github.io/coffee-cfo-engine.html): a Python engine, plain-text ledger and SQLite layer that gave a Gemini chat a persistent memory for a business simulation, including what failed and why it was closed.
 - [Podcast Generator](https://adamdrapkin.github.io/podcast-generator.html): an n8n workflow built for the job I had in 2025 that writes, checks and voices 60-second episodes. Retired.

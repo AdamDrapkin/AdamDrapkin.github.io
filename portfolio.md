@@ -34,11 +34,12 @@ I automated one job and it worked. I built bigger and it broke where I could not
 
 ### The work
 
+- [Chapter 8 · Dec 2026 Rules into checks I measured how often my Claude agents broke their written rules, then turned the rules into checks. 307 of 915 audited actions broke a rule, Dec 16 9 hook events 30 of 33 misses still open Measured, partly fixed, still open.](https://adamdrapkin.github.io/rules-into-checks.html)
 - [I was on the staff of this one. Chapter 7 · Dec 2026 Synteo I had AI run a web studio for seven days, then had it audited. 7 days 61 preview sites 446 rule rows Built in seven days. Audited. No paying clients.](https://adamdrapkin.github.io/synteo.html)
 - [Chapter 1 · Fall 2025 Podcast Generator My first automation: a form in, a checked 60-second episode out, for seven weekly shows. 7 shows 32 steps 133 episodes in one day, by my work log Built for the job I had. Retired.](https://adamdrapkin.github.io/podcast-generator.html)
-- [Chapter 3 · Feb to Apr 2026 Content Rewards Six n8n workflows built to turn long videos into clips, ten seconds at a time. It got too big to check. 6 workflows 189 steps 7,700 words in one prompt Built. Never ran from start to finish.](https://adamdrapkin.github.io/clip-production-system.html)
 
 - [Chapter 2 Lovable Projects My first website, a dashboard, a 3D engine, and the portfolio before this one. Looks done. Never tested.](https://adamdrapkin.github.io/lovable-projects.html)
+- [Chapter 3 Content Rewards Six n8n workflows built to turn long videos into clips, ten seconds at a time. It got too big to check. Built. Never ran from start to finish.](https://adamdrapkin.github.io/clip-production-system.html)
 - [Chapter 3 Operations Dashboard The screen a clip team would have worked from, and the database I had to find my way into. Built. Never used by a team, as far as the files show.](https://adamdrapkin.github.io/ops-dashboard.html)
 - [The shelf n8n workflows Seven workflows, each explained. None running today.](https://adamdrapkin.github.io/n8n-workflows.html)
 - [Chapter 4 LLM Wiki My saved posts from X, made into a wiki I can search. Worked. Hardly used since. Code public.](https://adamdrapkin.github.io/llm-wiki.html)
@@ -295,6 +296,7 @@ Close this file ↑
 The system was good at building and bad at checking itself. Every check was written by the same AI the check was meant to hold. The rules file caps itself at 60 rows. It held 285 the day building stopped and 446 two days later. A row-cap check added after the audit passed with the file at 358. The gate's audit script skips every log row and still reports a number. It turned up while this page was being written. So the check that counted came from outside: a separate Claude project that saw only a zip of the files.
 
 [Watch the four-minute film →](https://adamdrapkin.github.io/index.html#office)
+[What came next: the rules turned into checks →](https://adamdrapkin.github.io/rules-into-checks.html)
 
 ### How it ran
 One main session talks to me. Under it, a lead writes a packet for each job: the goal, the rules that apply and what is forbidden. A builder does one round and writes a handoff. A checker writes a verdict. Then the session ends and a new one starts from the handoff.
@@ -511,6 +513,95 @@ S24 17 new rule rows from the lessons (D-352 to D-368) grep -cE "^| D-(35[2-9]|3
 Left out because no file can count them: hours I worked (no log), total dollars spent (most ledger rows are open or untagged), Lighthouse scores (not gathered in this run), the study's dollar estimates.
 
 Close the full file ↑
+[Next chapter Rules into checks I measured how often my Claude agents broke their own written rules, then moved the rules out of the prompt and into checks that run before an action happens.](https://adamdrapkin.github.io/rules-into-checks.html) [← Back to the work](https://adamdrapkin.github.io/index.html#work)
+
+---
+
+# PAGE: Rules into checks: making Claude agents follow written rules
+
+Chapter 8 · Dec 2026 · Measured, partly fixed, still open.
+
+## Rules into checks
+I measured how often my Claude agents broke their own written rules, then moved the rules out of the prompt and into checks that run before an action happens.
+
+- 307 of 915 audited actions broke a rule on Dec 16, and none was stopped at the time runs/compliance/daily/2026-12-16.json
+- 9 hook events where a check now runs .claude/settings.json
+- 30 of 33 logged misses still have no working check runs/main-lead/mistakes.md, counted by scripts/misses-check.sh on 2026-12-18
+
+### Limits, first
+Read these before the rest. verdict.md section 6, line 6
+
+- 30 of 33 logged misses are still open: no working check exists for them yet. runs/main-lead/mistakes.md via scripts/misses-check.sh, run 2026-12-18
+- The independent reviewer is built and switched off. rules/enforcement.json, "verifier": mode off; scripts/hooks/verifier.py
+- The lead session kept going over its usage budget after the checks went in. The spend ledger counts nine lead overruns by the morning of Dec 18. At least five came on Dec 17, the first day checks blocked. The first two: 1.36 dollars of metered plan usage over a 2.94 cap, then 0.10 over a 3.47 cap. The third: 7.38 spent against a 4.00 cap. On Dec 18 a lead ran 1.52 over a 3.41 line. These are plan-usage figures counted in dollars, not money paid. runs/finance/ledger.md, rows E-20261217-nash16-lead, E-20261217-nash16-lead-3, E-20261217-paperclip-2, E-20261217-nash16-lead-7 and E-20261218-nash17-lead-2, "ninth lead overrun"
+- The tool that runs agents from a task board, Paperclip, is a trial that started on Dec 17. Its own run table holds three runs: two failed, one has no result. PROGRESS.md:277; runs/paperclip/runs.tsv
+- A lead session still merges branches by hand, and the hook files themselves are put in place on a turn I type. git log since 2026-12-17, 19 "[lead] merge" commits; commit d33b79b9
+- The result below is one day against one day. It is a start, not proof.
+
+### Works
+
+- Checks run outside the model at 9 hook events, before a tool call, after it, when a reply ends, and around compaction. .claude/settings.json
+- 19 enforcement groups. 15 block the action, 3 only watch or add context, 1 is off. rules/enforcement.json, recounted 2026-12-18
+- 241 of 241 replay cases pass, and the hooks threw 0 errors on Dec 16, 17 and 18. runs/compliance/daily/2026-12-17.json; runs/compliance/daily/2026-12-18.json; runs/compliance/daily/2026-12-16.json
+
+### Broken
+
+- 30 of 33 logged misses have no working check. runs/main-lead/mistakes.md via scripts/misses-check.sh
+- The night runner's check did not improve: 11 of 40 runs had broken it in the Dec 16 file, 14 of 44 in the Dec 17 file. The count is a running one, and the same 11 runs are in both. runs/compliance/daily/2026-12-16.json; runs/compliance/daily/2026-12-17.json
+- The gate log is not complete: on Dec 17, 235 of 1,024 gate-kind actions had no gate line. runs/compliance/daily/2026-12-17.json, gate family
+
+### Put off
+
+- The independent reviewer. Its code exists; it is off. rules/enforcement.json
+- A second day of data for the before-and-after figure. The two-day trial report has not been written. verdict.md section 1, last paragraph
+
+### Stage one: the rules were sentences
+At first every rule lived as a sentence in three files: a log of decisions, a progress file and the CLAUDE.md file Claude Code reads at the start of each session. CLAUDE.md; DECISIONS.md; PROGRESS.md
+The agents read them, mostly. The files kept growing, and a session could no longer read them whole. CLAUDE.md, "do not read them whole", RULES.md D-126
+A rule written in a prompt is a request. Nothing stopped an action that broke one.
+
+### Stage two: one rules file, and a count of what broke
+The rules moved into one file, one row each, with where each rule came from. RULES.md
+Then I stopped judging by feel. A program audits the day's actions against the rules and counts the breaches. scripts/compliance-report.py
+On Dec 16, before any check could block, it found 307 breaches in 915 audited actions. The rules were kept 66.8 percent of the time, and nothing was stopped as it happened. runs/compliance/daily/2026-12-16.json
+One caveat: that day's file was built after the fact, on the morning of Dec 17. runs/compliance/daily/2026-12-16.json, "built"
+
+### Stage three: scripts, hooks and checks
+Claude Code can run a script at fixed points: before a tool call, after it, when a reply ends, when a session starts, before and after compaction. A check placed there sees the action before it lands and can deny it with a reason the agent reads. .claude/settings.json; scripts/hooks/guard.py
+I grouped the rules into 19 enforcement groups rather than one check per rule. On Dec 18, 15 of them block, 3 watch or add context, and 1, the independent reviewer, is off. rules/enforcement.json
+Each check has replay cases. 241 of 241 pass. The same effort that wrote the checks wrote the cases, so they show the code does what its author meant, not that it catches breaks no one foresaw. runs/compliance/daily/2026-12-17.json; verdict.md section 1, stage 3
+What changed, so far. I compared only the four checks audited on both days: replies, the gate, the night runner and the spend ledger. On Dec 16, 302 of 913 of those actions broke a rule and all took effect, 33.1 percent. On Dec 17, 626 broke a rule, 264 of them were stopped or sent back, and 362 of 1,721 took effect, 21.0 percent. runs/compliance/daily/2026-12-16.json; runs/compliance/daily/2026-12-17.json; sums by Vera in runs/audit/2026-12-18-checks-case-study/verdict.md section 1, recounted by me on 2026-12-18
+Read it with its limits in the same breath: one day each; the first day's file was built after the fact; on Dec 17 some checks only watched for part of the day; and the night runner's check did not improve. runs/compliance/daily/2026-12-16.json; verdict.md section 1, stage 2
+
+### Stage four: research, and what it changed
+Before building the checks I had a research pass run over arXiv. It collected 3,346 papers and read 40 closely: 36 in full text and 4 at abstract level. runs/2026-12-16-rule-following-research/research/arxiv.md, section 0 and table
+Two findings shaped the build. These are the papers' own figures, not mine.
+
+#### Results from the papers, not from my system
+
+- ContextCov (arXiv 2603.00822) turned agent instruction files into executable checks and reports 88.3 percent constraint compliance, against 67.0 percent for the prompt alone. arxiv.org/abs/2603.00822; arxiv.md [arXiv 2603.00822 ↗](https://arxiv.org/abs/2603.00822)
+- Governance Decay (arXiv 2606.22528) reports agents breaking a policy 0 percent of the time with the policy in full context and 30 percent after the context was compacted, and that pinning a short policy back in restored 0 percent. arxiv.org/abs/2606.22528; arxiv.md [arXiv 2606.22528 ↗](https://arxiv.org/abs/2606.22528)
+What I built from them: checks outside the model that deny an action with a reason, and rules put back into context after compaction. Whether the second one works here is not measured. scripts/hooks/guard.py; scripts/hooks/context.py; verdict.md section 2
+No paper I read ran Claude Code's own hooks with a rules table and measured compliance end to end. A few looked at how its hooks fail, and the search was not complete. That these checks help here is my inference from the papers, not something a paper showed. arxiv.md, "What the evidence does not tell us"
+
+### Stage five: one lead, many agents
+One main session talks to me. It starts builders, checkers and helpers, each with a written packet. Named roles sit around it: Wren approves usage before any job that spends it, and Vera audits ideas, rules and claims, this page included. reference/organization.md; .claude/agents
+Every session start, spend, push and merge is meant to go through one gate script that writes a line to a log. scripts/gate.sh; runs/main-lead/gate-log.tsv
+It is not complete. On Dec 17, 235 of 1,024 gate-kind actions had no gate line. runs/compliance/daily/2026-12-17.json, gate family
+
+### Stage six: the problem that took about a week
+The worst repeat problem was the lead session asking me to click a card to start each new session, when it was meant to start them itself.
+A note against it was saved on Dec 10. It did not hold. The written rule came on Dec 16 at 11:50, and its check now blocks. On Dec 16 the audit found 5 of 5 checked actions broke it. On Dec 17 and 18 the audit found no card at all. a saved note, dated Dec 10; RULES.md D-601, commit 3b0b47b1, 2026-12-16 11:50; runs/compliance/daily/2026-12-16.json; runs/compliance/daily/2026-12-17.json; runs/compliance/daily/2026-12-18.json
+No card found is not the same as a card blocked: the audit shows no attempt, and no block was logged. verdict.md section 1, stage 2
+About a week, from the note to two clean days. The span is from those two file dates.
+
+### Where to check
+
+The daily audit files: runs/compliance/daily/
+The checks and their modes: rules/enforcement.json
+The audit of this page: runs/audit/2026-12-18-checks-case-study/verdict.md
+Code: private, shown on request.
+
 [Next chapter Podcast Generator My first try at automation: one form in, and out come a checked 60-second script, a title, a description and a voice track for the right one of seven shows.](https://adamdrapkin.github.io/podcast-generator.html) [← Back to the work](https://adamdrapkin.github.io/index.html#work)
 
 ---
