@@ -523,7 +523,9 @@ Chapter 8 · Dec 2026 · Measured, partly fixed, still open.
 
 ## Rules into checks
 I measured how often my Claude agents broke their own written rules, then moved the rules out of the prompt and into checks that run before an action happens.
-Version 3, 2026-12-19: added since version 2: the section "Checks and agents, role by role": what each kind of agent is for, one dated story each, the checks on it, and a list of every check. Version 2, 2026-12-18: added since version 1: this version line, and a check that compares each figure on this page with its source file and fails when one has changed or is more than 7 days old. Version 1, 2026-12-18, first published.
+Version 3, 2026-12-19: added since version 2: the section "Checks and agents, role by role": what each kind of agent is for, one dated story each, the checks on it, and a list of every check.
+Earlier versions (2)
+Version 2, 2026-12-18: added since version 1: this version line, and a check that compares each figure on this page with its source file and fails when one has changed or is more than 7 days old. Version 1, 2026-12-18, first published.
 
 - 307 of 915 audited actions broke a rule on Dec 16, and none was stopped at the time runs/compliance/daily/2026-12-16.json
 - 9 hook events where a check now runs .claude/settings.json
